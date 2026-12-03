@@ -9,6 +9,7 @@ import {
 import { gql } from "../api/client";
 import PageFrame from "../zen_components/layout/PageFrame";
 import { useZenPrimaryLayoutContext } from "../zen_components/layout/ZenPrimaryLayoutProvider";
+import StockChartDialog, { type ChartLevels } from "../components/StockChartDialog";
 
 type Day = {
   date: string; equity: number; cash: number; marginUsed: number; realizedToday: number; realized: number;
@@ -213,6 +214,17 @@ function EquityChart({ days, capital }: { days: Day[]; capital: number }) {
   );
 }
 
+/** Stock name that opens the chart window. */
+function StockLink({ symbol, onOpen }: { symbol: string; onOpen: () => void }) {
+  return (
+    <Box component="button" type="button" onClick={onOpen} title={`Open ${symbol} chart`}
+      sx={{ all: "unset", cursor: "pointer", fontWeight: 700, color: "primary.main", borderBottom: "1px dashed", borderColor: "primary.main",
+        "&:hover": { opacity: 0.8 }, "&:focus-visible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: 2 } }}>
+      {symbol}
+    </Box>
+  );
+}
+
 const checks = (p: Pos) => (
   <Stack direction="row" spacing={0.5}>
     <Check ok={p.oiOk} label="OI build-up" /><Check ok={p.aggressionOk} label="Aggression" />
@@ -232,6 +244,12 @@ export default function StrategyWalletsPage({ only }: { only?: string }) {
   const [updated, setUpdated] = useState<Date | null>(null);
   const [scan, setScan] = useState<Scan | null>(null);
   const [scanning, setScanning] = useState(false);
+  // ?chart=SYMBOL in the address opens that stock's chart, so a chart can be linked to directly.
+  const [chart, setChart] = useState<{ symbol: string; levels?: ChartLevels } | null>(() => {
+    const c = new URLSearchParams(window.location.search).get("chart");
+    return c ? { symbol: c.toUpperCase() } : null;
+  });
+  const openPos = (p: Pos) => setChart({ symbol: p.symbol, levels: { side: p.side, entry: p.entry, stop: p.stop, target: p.target } });
   const live = marketOpen(updated ?? new Date());
 
   useEffect(() => {
@@ -399,7 +417,7 @@ export default function StrategyWalletsPage({ only }: { only?: string }) {
                 <Grid
                   head={["Stock", "Side", "Sector", "Entry time", "Entry", "Stop", "Target", "Lots", "Margin", "Last", "Open P&L"]}
                   rows={w.open.map((p) => [
-                    <b key="s">{p.symbol}</b>, <SideChip key="d" side={p.side} />, p.sector.replace("NIFTY", "") || "—", when(p.entryTime),
+                    <StockLink key="s" symbol={p.symbol} onOpen={() => openPos(p)} />, <SideChip key="d" side={p.side} />, p.sector.replace("NIFTY", "") || "—", when(p.entryTime),
                     px(p.entry), px(p.stop), px(p.target), `${p.lots} × ${p.lotSize}`, inr(p.margin), px(p.lastPrice),
                     <Money key="u" v={p.unrealized} />,
                   ])}
@@ -410,7 +428,7 @@ export default function StrategyWalletsPage({ only }: { only?: string }) {
                 <Grid
                   head={["Time", "Stock", "Side", "Setup", "Entry", "Stop", "Target", "OI · Aggr · Vol · Sector", "Order flow", "Wallet", "Status"]}
                   rows={w.today.map((p) => [
-                    when(p.entryTime), <b key="s">{p.symbol}</b>, <SideChip key="d" side={p.side} />, setupName(p.strategy),
+                    when(p.entryTime), <StockLink key="s" symbol={p.symbol} onOpen={() => openPos(p)} />, <SideChip key="d" side={p.side} />, setupName(p.strategy),
                     px(p.entry), px(p.stop), px(p.target), checks(p), <Verdict key="v" p={p} />,
                     p.lots > 0
                       ? <Chip key="w" size="small" color="primary" label={`${p.lots} lot${p.lots > 1 ? "s" : ""}`} />
@@ -425,7 +443,7 @@ export default function StrategyWalletsPage({ only }: { only?: string }) {
                 <Grid
                   head={["Stock", "Side", "Setup", "Entry time", "Entry", "Exit time", "Exit", "Reason", "Lots", "P&L"]}
                   rows={w.closed.map((p) => [
-                    <b key="s">{p.symbol}</b>, <SideChip key="d" side={p.side} />, setupName(p.strategy), when(p.entryTime),
+                    <StockLink key="s" symbol={p.symbol} onOpen={() => openPos(p)} />, <SideChip key="d" side={p.side} />, setupName(p.strategy), when(p.entryTime),
                     px(p.entry), when(p.exitTime), px(p.exit), p.exitReason ?? "—", `${p.lots} × ${p.lotSize}`, <Money key="p" v={p.pnl} />,
                   ])}
                   empty="No closed trades yet."
@@ -460,7 +478,7 @@ export default function StrategyWalletsPage({ only }: { only?: string }) {
                     <Grid
                       head={["Stock", "Side", "Setup", "Sector", "Last close", "Trigger", "Stop", "Stop %", "Target", "R:R", "How to enter"]}
                       rows={scan.setups.map((x) => [
-                        <b key="s">{x.symbol}</b>, <SideChip key="d" side={x.side} />, setupName(x.setup),
+                        <StockLink key="s" symbol={x.symbol} onOpen={() => setChart({ symbol: x.symbol, levels: { side: x.side, trigger: x.trigger, stop: x.stop, target: x.target } })} />, <SideChip key="d" side={x.side} />, setupName(x.setup),
                         x.sector.replace("NIFTY", "") || "—", px(x.lastClose), <b key="t">{px(x.trigger)}</b>, px(x.stop),
                         `${x.stopPct.toFixed(2)}%`, px(x.target),
                         <Chip key="r" size="small" label={x.rewardRisk.toFixed(2)} color={x.rewardRisk >= 1.5 ? "success" : "default"} variant="outlined" />,
@@ -481,6 +499,7 @@ export default function StrategyWalletsPage({ only }: { only?: string }) {
           </Typography>
         </Stack>
       )}
+      <StockChartDialog symbol={chart?.symbol ?? null} levels={chart?.levels} onClose={() => setChart(null)} />
     </PageFrame>
   );
 }

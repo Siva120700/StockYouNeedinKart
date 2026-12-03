@@ -125,6 +125,9 @@ public static class HourlyRules
     }
 }
 
+/// <summary>One candle for the chart. Time is seconds since 1970 on the IST clock, so the chart shows Indian times.</summary>
+public sealed record ChartBar(long Time, decimal Open, decimal High, decimal Low, decimal Close, long Volume);
+
 public sealed record WalletDay(
     DateOnly Date, decimal Equity, decimal Cash, decimal MarginUsed, decimal RealizedToday, decimal Realized,
     decimal Unrealized, int OpenPositions, int Opened, int Closed);

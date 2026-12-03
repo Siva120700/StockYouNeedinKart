@@ -13,6 +13,17 @@ public sealed class Query
         CancellationToken ct)
         => await flow.WalletViewsAsync(ct);
 
+    /// <summary>Candles for the chart window: interval "5m" (recorded today), "1h" or "1d".</summary>
+    public async Task<IReadOnlyList<Application.OrderFlow.ChartBar>> StockChart(
+        string symbol,
+        string interval,
+        [Service] Application.OrderFlow.IOrderFlowRepository flow,
+        CancellationToken ct)
+    {
+        try { return await flow.ChartBarsAsync(symbol, interval, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { throw new GraphQLException(ex.Message); }
+    }
+
     /// <summary>Manual scan: today's setups for one Claude Test strategy, from the last completed session. Read only.</summary>
     public async Task<Application.OrderFlow.ClaudeTestScan> ClaudeTestScan(
         string strategy,

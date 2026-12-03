@@ -283,4 +283,48 @@ public sealed class OrderFlowRepository : IOrderFlowRepository
             """, new { open = open.UtcDateTime, now = now.UtcDateTime }, cancellationToken: ct));
         return rows.GroupBy(r => r.Id).ToDictionary(g => g.Key, g => g.Select(r => r.C).ToList());
     }
+
+    public async Task<IReadOnlyList<ChartBar>> ChartBarsAsync(string symbol, string interval, CancellationToken ct = default)
+    {
+        // Each query returns bar start times in UTC; the +5:30 shift below makes the chart's clock read IST.
+        var sql = interval switch
+        {
+            "1d" => """
+                SELECT * FROM (
+                  SELECT b.bar_time AS t, b.open, b.high, b.low, b.close, b.volume FROM paper_bars b
+                  JOIN instruments i ON i.id = b.instrument_id
+                  WHERE i.symbol = @symbol AND i.kind = 'equity' AND b.interval = '1d'
+                  ORDER BY b.bar_time DESC LIMIT 180) x ORDER BY t
+                """,
+            "1h" => """
+                SELECT * FROM (
+                  SELECT b.bar_time AS t, b.open, b.high, b.low, b.close, b.volume FROM market_intraday_bars b
+                  JOIN instruments i ON i.id = b.instrument_id
+                  WHERE i.symbol = @symbol AND i.kind = 'equity' AND b.interval = '1h'
+                  ORDER BY b.bar_time DESC LIMIT 200) x ORDER BY t
+                """,
+            "5m" => """
+                WITH s AS (
+                  SELECT f.snap_time, f.spot, f.volume, f.symbol_token FROM order_flow_snapshots f
+                  JOIN instruments i ON i.id = f.instrument_id
+                  WHERE i.symbol = @symbol AND f.spot IS NOT NULL
+                    AND f.snap_time >= (SELECT date_trunc('day', max(snap_time) AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'Asia/Kolkata'
+                                        FROM order_flow_snapshots)
+                    AND f.symbol_token = (SELECT symbol_token FROM order_flow_snapshots g WHERE g.instrument_id = f.instrument_id
+                                          ORDER BY snap_time DESC LIMIT 1))
+                SELECT to_timestamp(floor(extract(epoch FROM snap_time) / 300) * 300) AS t,
+                  (array_agg(spot ORDER BY snap_time))[1] AS open, max(spot) AS high, min(spot) AS low,
+                  (array_agg(spot ORDER BY snap_time DESC))[1] AS close,
+                  greatest(max(volume) - min(volume), 0) AS volume
+                FROM s GROUP BY 1 ORDER BY 1
+                """,
+            _ => throw new ArgumentException($"Unknown interval '{interval}'.")
+        };
+        using var conn = _db.CreateConnection();
+        var rows = await conn.QueryAsync<(DateTime T, decimal O, decimal H, decimal L, decimal C, long V)>(
+            new CommandDefinition(sql, new { symbol }, cancellationToken: ct));
+        return rows.Select(r => new ChartBar(
+            new DateTimeOffset(DateTime.SpecifyKind(r.T.ToUniversalTime(), DateTimeKind.Utc)).ToUnixTimeSeconds() + 19_800,
+            r.O, r.H, r.L, r.C, r.V)).ToList();
+    }
 }

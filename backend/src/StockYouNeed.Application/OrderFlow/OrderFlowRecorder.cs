@@ -73,6 +73,8 @@ public interface IOrderFlowRepository
     Task<IReadOnlyList<StrategyWalletView>> WalletViewsAsync(CancellationToken ct = default);
     /// <summary>Closes of today's completed hourly cash candles, per stock, oldest first.</summary>
     Task<IReadOnlyDictionary<Guid, List<decimal>>> TodayHourClosesAsync(DateTimeOffset now, CancellationToken ct = default);
+    /// <summary>Cash-price candles for one stock: "1d" (~6 months), "1h" (~1 month) or "5m" (recorded today).</summary>
+    Task<IReadOnlyList<ChartBar>> ChartBarsAsync(string symbol, string interval, CancellationToken ct = default);
 }
 
 /// <summary>
