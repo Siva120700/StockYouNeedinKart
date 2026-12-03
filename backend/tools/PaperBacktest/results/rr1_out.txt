@@ -1,0 +1,137 @@
+207 stocks 2021-06-16 2026-11-27 jumps>25%: 0
+daily stocks 207 unmapped []
+entry days with usable hourly data 160271
+  
+ === BUY stop = min(1%, 2-day body), RR>=1.5
+BUY body fixed all all hourly                              n 10931 win  33% gross   0.12 net  -0.08 t  -2.2 PF 0.90 stop 1.0% tgt 2.2% worst -9%              | n 13165 win  34% gross   0.09 net  -0.11 t  -2.7 PF 0.87 stop 1.0% tgt 2.0% worst -11%            
+BUY body fixed all all strict                              n 11913 win  18% gross  -0.39 net  -0.58 t -21.6 PF 0.41 stop 1.0% tgt 2.2% worst -6%              | n 14383 win  20% gross  -0.37 net  -0.56 t -20.3 PF 0.41 stop 1.0% tgt 2.1% worst -11%            
+BUY body fixed all aligned hourly                          n  2510 win  31% gross   0.06 net  -0.13 t  -2.4 PF 0.84 stop 1.0% tgt 2.3% worst -6%              | n  3135 win  31% gross   0.01 net  -0.19 t  -4.3 PF 0.78 stop 1.0% tgt 2.2% worst -5%             
+BUY body fixed all aligned strict                          n  2608 win  18% gross  -0.37 net  -0.57 t -14.3 PF 0.42 stop 1.0% tgt 2.3% worst -5%              | n  3237 win  20% gross  -0.35 net  -0.54 t -16.2 PF 0.44 stop 1.0% tgt 2.2% worst -5%             
+BUY body fixed all aligned+flow hourly                     n  2004 win  29% gross   0.04 net  -0.15 t  -2.5 PF 0.82 stop 1.0% tgt 2.4% worst -6%              | n  2588 win  29% gross  -0.02 net  -0.22 t  -4.7 PF 0.75 stop 1.0% tgt 2.3% worst -5%             
+     exits {'stop': 0.71, 'target': 0.29} entry-day exit 0.69 RR med 2.31 hourly resolved 0.98 gross lead needed 0.16
+BUY body fixed all aligned+flow strict                     n  2071 win  18% gross  -0.36 net  -0.56 t -12.3 PF 0.43 stop 1.0% tgt 2.4% worst -5%              | n  2649 win  20% gross  -0.34 net  -0.54 t -14.5 PF 0.44 stop 1.0% tgt 2.3% worst -5%             
+     exits {'stop': 0.81, 'target': 0.19} entry-day exit 0.8 RR med 2.32 hourly resolved 0.98 gross lead needed 0.16
+BUY body fixed all opposite hourly                         n   849 win  35% gross   0.10 net  -0.10 t  -1.7 PF 0.87 stop 1.0% tgt 2.0% worst -3%              | n   898 win  35% gross   0.09 net  -0.11 t  -1.1 PF 0.87 stop 1.0% tgt 1.9% worst -3%             
+BUY body fixed all opposite strict                         n   872 win  17% gross  -0.45 net  -0.64 t -13.4 PF 0.35 stop 1.0% tgt 2.0% worst -3%              | n   918 win  19% gross  -0.41 net  -0.61 t  -8.7 PF 0.37 stop 1.0% tgt 1.9% worst -2%             
+BUY body fixed fresh all hourly                            n  4543 win  36% gross   0.15 net  -0.05 t  -1.0 PF 0.94 stop 1.0% tgt 2.1% worst -9%              | n  5170 win  37% gross   0.13 net  -0.07 t  -1.6 PF 0.91 stop 1.0% tgt 1.9% worst -8%             
+BUY body fixed fresh all strict                            n  4577 win  17% gross  -0.47 net  -0.66 t -21.3 PF 0.34 stop 1.0% tgt 2.1% worst -6%              | n  5198 win  19% gross  -0.43 net  -0.62 t -17.5 PF 0.36 stop 1.0% tgt 1.9% worst -4%             
+BUY body fixed fresh aligned hourly                        n   658 win  34% gross   0.11 net  -0.09 t  -1.1 PF 0.89 stop 1.0% tgt 2.1% worst -4%              | n   772 win  35% gross   0.09 net  -0.11 t  -1.5 PF 0.86 stop 1.0% tgt 2.0% worst -4%             
+BUY body fixed fresh aligned strict                        n   660 win  16% gross  -0.49 net  -0.68 t -13.6 PF 0.33 stop 1.0% tgt 2.1% worst -4%              | n   773 win  19% gross  -0.44 net  -0.63 t -12.6 PF 0.36 stop 1.0% tgt 2.0% worst -4%             
+BUY body fixed fresh aligned+flow hourly                   n   415 win  32% gross   0.06 net  -0.14 t  -1.6 PF 0.84 stop 1.0% tgt 2.2% worst -4%              | n   495 win  33% gross   0.08 net  -0.12 t  -1.4 PF 0.86 stop 1.0% tgt 2.1% worst -4%             
+     exits {'stop': 0.67, 'target': 0.33} entry-day exit 0.67 RR med 2.14 hourly resolved 0.98 gross lead needed 0.16
+BUY body fixed fresh aligned+flow strict                   n   416 win  15% gross  -0.50 net  -0.69 t -10.5 PF 0.33 stop 1.0% tgt 2.2% worst -4%              | n   495 win  18% gross  -0.45 net  -0.64 t -11.0 PF 0.35 stop 1.0% tgt 2.1% worst -4%             
+     exits {'stop': 0.83, 'target': 0.17} entry-day exit 0.81 RR med 2.14 hourly resolved 0.98 gross lead needed 0.16
+BUY body fixed fresh opposite hourly                       n   378 win  34% gross   0.05 net  -0.15 t  -1.7 PF 0.81 stop 1.0% tgt 2.0% worst -3%              | n   384 win  35% gross   0.05 net  -0.15 t  -1.9 PF 0.81 stop 1.0% tgt 1.8% worst -3%             
+BUY body fixed fresh opposite strict                       n   379 win  15% gross  -0.55 net  -0.74 t -13.8 PF 0.27 stop 1.0% tgt 2.0% worst -3%              | n   385 win  13% gross  -0.59 net  -0.78 t -15.3 PF 0.24 stop 1.0% tgt 1.8% worst -2%             
+BUY body trail all aligned+flow hourly                     n  2004 win  29% gross   0.05 net  -0.15 t  -2.5 PF 0.83 stop 1.0% tgt 2.4% worst -6%              | n  2588 win  29% gross  -0.02 net  -0.22 t  -4.7 PF 0.74 stop 1.0% tgt 2.3% worst -5%             
+     exits {'stop': 0.72, 'target': 0.28} entry-day exit 0.69 RR med 2.31 hourly resolved 0.98 gross lead needed 0.16
+BUY body trail all aligned+flow strict                     n  2071 win  18% gross  -0.37 net  -0.56 t -12.8 PF 0.42 stop 1.0% tgt 2.4% worst -5%              | n  2650 win  20% gross  -0.34 net  -0.54 t -14.6 PF 0.43 stop 1.0% tgt 2.3% worst -5%             
+     exits {'stop': 0.82, 'target': 0.18} entry-day exit 0.8 RR med 2.32 hourly resolved 0.98 gross lead needed 0.16
+BUY body trail fresh aligned+flow hourly                   n   415 win  31% gross   0.06 net  -0.14 t  -1.7 PF 0.83 stop 1.0% tgt 2.2% worst -4%              | n   495 win  33% gross   0.05 net  -0.15 t  -1.8 PF 0.82 stop 1.0% tgt 2.1% worst -4%             
+     exits {'stop': 0.69, 'target': 0.31} entry-day exit 0.67 RR med 2.14 hourly resolved 0.98 gross lead needed 0.16
+BUY body trail fresh aligned+flow strict                   n   416 win  15% gross  -0.50 net  -0.70 t -11.0 PF 0.31 stop 1.0% tgt 2.2% worst -4%              | n   495 win  17% gross  -0.46 net  -0.65 t -11.7 PF 0.34 stop 1.0% tgt 2.1% worst -4%             
+     exits {'stop': 0.84, 'target': 0.16} entry-day exit 0.81 RR med 2.14 hourly resolved 0.98 gross lead needed 0.16
+   net at cost 0.12 / 0.16 / 0.22: [[np.float64(-0.11), np.float64(-0.15), np.float64(-0.21)], [np.float64(-0.18), np.float64(-0.22), np.float64(-0.28)]]
+   2% version, same period                                 n   601 win  34% gross   0.10 net  -0.11 t  -0.6 PF 0.93 stop 2.0% tgt 3.8% worst -5%              | n   646 win  37% gross   0.13 net  -0.09 t  -0.7 PF 0.93 stop 2.0% tgt 3.5% worst -5%             
+   random stocks, same sectors/day/stop/target: net -0.21 | -0.23
+  
+ === BUY stop = min(1%, 2-day lowhigh), RR>=1.5
+BUY lowhigh fixed all all hourly                           n 10859 win  33% gross   0.12 net  -0.08 t  -2.2 PF 0.90 stop 1.0% tgt 2.2% worst -9%              | n 13059 win  34% gross   0.09 net  -0.10 t  -2.7 PF 0.87 stop 1.0% tgt 2.1% worst -11%            
+BUY lowhigh fixed all all strict                           n 11839 win  18% gross  -0.39 net  -0.58 t -21.4 PF 0.41 stop 1.0% tgt 2.2% worst -6%              | n 14277 win  20% gross  -0.37 net  -0.56 t -20.2 PF 0.42 stop 1.0% tgt 2.1% worst -11%            
+BUY lowhigh fixed all aligned hourly                       n  2502 win  31% gross   0.06 net  -0.13 t  -2.4 PF 0.84 stop 1.0% tgt 2.3% worst -6%              | n  3125 win  31% gross   0.01 net  -0.19 t  -4.3 PF 0.78 stop 1.0% tgt 2.2% worst -5%             
+BUY lowhigh fixed all aligned strict                       n  2599 win  18% gross  -0.37 net  -0.57 t -14.3 PF 0.42 stop 1.0% tgt 2.3% worst -5%              | n  3227 win  20% gross  -0.35 net  -0.54 t -16.1 PF 0.44 stop 1.0% tgt 2.2% worst -5%             
+BUY lowhigh fixed all aligned+flow hourly                  n  2000 win  29% gross   0.04 net  -0.15 t  -2.5 PF 0.82 stop 1.0% tgt 2.4% worst -6%              | n  2581 win  29% gross  -0.02 net  -0.22 t  -4.7 PF 0.75 stop 1.0% tgt 2.3% worst -5%             
+     exits {'stop': 0.71, 'target': 0.29} entry-day exit 0.69 RR med 2.31 hourly resolved 0.98 gross lead needed 0.16
+BUY lowhigh fixed all aligned+flow strict                  n  2067 win  18% gross  -0.36 net  -0.56 t -12.4 PF 0.43 stop 1.0% tgt 2.4% worst -5%              | n  2642 win  20% gross  -0.34 net  -0.54 t -14.4 PF 0.44 stop 1.0% tgt 2.3% worst -5%             
+     exits {'stop': 0.81, 'target': 0.19} entry-day exit 0.8 RR med 2.32 hourly resolved 0.98 gross lead needed 0.16
+BUY lowhigh fixed all opposite hourly                      n   842 win  35% gross   0.10 net  -0.10 t  -1.6 PF 0.88 stop 1.0% tgt 2.0% worst -3%              | n   882 win  35% gross   0.09 net  -0.10 t  -1.1 PF 0.87 stop 1.0% tgt 1.9% worst -3%             
+BUY lowhigh fixed all opposite strict                      n   865 win  18% gross  -0.45 net  -0.64 t -13.3 PF 0.35 stop 1.0% tgt 2.1% worst -3%              | n   902 win  19% gross  -0.41 net  -0.60 t  -8.4 PF 0.38 stop 1.0% tgt 2.0% worst -2%             
+BUY lowhigh fixed fresh all hourly                         n  4484 win  36% gross   0.15 net  -0.05 t  -0.9 PF 0.94 stop 1.0% tgt 2.1% worst -9%              | n  5081 win  37% gross   0.13 net  -0.07 t  -1.6 PF 0.91 stop 1.0% tgt 1.9% worst -8%             
+BUY lowhigh fixed fresh all strict                         n  4517 win  17% gross  -0.47 net  -0.66 t -20.9 PF 0.34 stop 1.0% tgt 2.1% worst -6%              | n  5109 win  19% gross  -0.42 net  -0.62 t -17.3 PF 0.37 stop 1.0% tgt 1.9% worst -4%             
+BUY lowhigh fixed fresh aligned hourly                     n   651 win  34% gross   0.11 net  -0.08 t  -1.1 PF 0.89 stop 1.0% tgt 2.1% worst -4%              | n   764 win  35% gross   0.09 net  -0.10 t  -1.4 PF 0.87 stop 1.0% tgt 2.0% worst -4%             
+BUY lowhigh fixed fresh aligned strict                     n   653 win  16% gross  -0.49 net  -0.68 t -13.7 PF 0.32 stop 1.0% tgt 2.1% worst -4%              | n   765 win  19% gross  -0.43 net  -0.63 t -12.4 PF 0.36 stop 1.0% tgt 2.0% worst -4%             
+BUY lowhigh fixed fresh aligned+flow hourly                n   413 win  32% gross   0.06 net  -0.14 t  -1.6 PF 0.84 stop 1.0% tgt 2.2% worst -4%              | n   489 win  34% gross   0.09 net  -0.11 t  -1.3 PF 0.87 stop 1.0% tgt 2.1% worst -4%             
+     exits {'stop': 0.67, 'target': 0.33} entry-day exit 0.67 RR med 2.14 hourly resolved 0.98 gross lead needed 0.16
+BUY lowhigh fixed fresh aligned+flow strict                n   414 win  15% gross  -0.50 net  -0.69 t -10.7 PF 0.32 stop 1.0% tgt 2.2% worst -4%              | n   489 win  18% gross  -0.44 net  -0.64 t -10.8 PF 0.36 stop 1.0% tgt 2.1% worst -4%             
+     exits {'stop': 0.83, 'target': 0.17} entry-day exit 0.81 RR med 2.14 hourly resolved 0.98 gross lead needed 0.16
+BUY lowhigh fixed fresh opposite hourly                    n   372 win  34% gross   0.06 net  -0.14 t  -1.6 PF 0.82 stop 1.0% tgt 2.0% worst -3%              | n   371 win  35% gross   0.05 net  -0.14 t  -1.8 PF 0.82 stop 1.0% tgt 1.8% worst -3%             
+BUY lowhigh fixed fresh opposite strict                    n   373 win  15% gross  -0.54 net  -0.74 t -13.5 PF 0.28 stop 1.0% tgt 2.0% worst -3%              | n   372 win  14% gross  -0.57 net  -0.76 t -14.3 PF 0.26 stop 1.0% tgt 1.8% worst -2%             
+BUY lowhigh trail all aligned+flow hourly                  n  2000 win  29% gross   0.05 net  -0.15 t  -2.4 PF 0.83 stop 1.0% tgt 2.4% worst -6%              | n  2581 win  29% gross  -0.02 net  -0.22 t  -4.7 PF 0.74 stop 1.0% tgt 2.3% worst -5%             
+     exits {'stop': 0.71, 'target': 0.29} entry-day exit 0.69 RR med 2.31 hourly resolved 0.98 gross lead needed 0.16
+BUY lowhigh trail all aligned+flow strict                  n  2067 win  18% gross  -0.36 net  -0.55 t -12.4 PF 0.43 stop 1.0% tgt 2.4% worst -5%              | n  2642 win  20% gross  -0.34 net  -0.54 t -14.3 PF 0.44 stop 1.0% tgt 2.3% worst -5%             
+     exits {'stop': 0.81, 'target': 0.19} entry-day exit 0.8 RR med 2.32 hourly resolved 0.98 gross lead needed 0.16
+BUY lowhigh trail fresh aligned+flow hourly                n   413 win  32% gross   0.08 net  -0.12 t  -1.5 PF 0.85 stop 1.0% tgt 2.2% worst -4%              | n   489 win  34% gross   0.08 net  -0.12 t  -1.4 PF 0.86 stop 1.0% tgt 2.1% worst -4%             
+     exits {'stop': 0.68, 'target': 0.32} entry-day exit 0.67 RR med 2.14 hourly resolved 0.98 gross lead needed 0.16
+BUY lowhigh trail fresh aligned+flow strict                n   414 win  15% gross  -0.49 net  -0.68 t -10.5 PF 0.33 stop 1.0% tgt 2.2% worst -4%              | n   489 win  18% gross  -0.45 net  -0.64 t -10.9 PF 0.35 stop 1.0% tgt 2.1% worst -4%             
+     exits {'stop': 0.83, 'target': 0.17} entry-day exit 0.81 RR med 2.14 hourly resolved 0.98 gross lead needed 0.16
+   net at cost 0.12 / 0.16 / 0.22: [[np.float64(-0.11), np.float64(-0.15), np.float64(-0.21)], [np.float64(-0.18), np.float64(-0.22), np.float64(-0.28)]]
+   2% version, same period                                 n   574 win  33% gross   0.10 net  -0.10 t  -0.6 PF 0.93 stop 2.0% tgt 3.8% worst -5%              | n   595 win  37% gross   0.14 net  -0.08 t  -0.6 PF 0.94 stop 2.0% tgt 3.6% worst -5%             
+   random stocks, same sectors/day/stop/target: net -0.16 | -0.19
+  
+ === SELL stop = min(1%, 2-day body), RR>=1.5
+SELL body fixed all all hourly                             n  7063 win  34% gross   0.05 net  -0.11 t  -1.9 PF 0.87 stop 1.0% tgt 2.0% worst -14%             | n 11266 win  36% gross   0.12 net  -0.04 t  -0.8 PF 0.95 stop 1.0% tgt 2.0% worst -9%             
+SELL body fixed all all strict                             n  7587 win  17% gross  -0.49 net  -0.65 t -19.4 PF 0.33 stop 1.0% tgt 2.0% worst -14%             | n 12098 win  22% gross  -0.33 net  -0.49 t -14.6 PF 0.46 stop 1.0% tgt 2.0% worst -9%             
+SELL body fixed all aligned hourly                         n  1294 win  33% gross   0.04 net  -0.12 t  -1.9 PF 0.85 stop 1.0% tgt 2.1% worst -6%              | n  2450 win  36% gross   0.16 net   0.00 t   0.0 PF 1.00 stop 1.0% tgt 2.1% worst -5%             
+SELL body fixed all aligned strict                         n  1341 win  17% gross  -0.48 net  -0.64 t -15.5 PF 0.34 stop 1.0% tgt 2.1% worst -4%              | n  2541 win  24% gross  -0.24 net  -0.40 t  -9.2 PF 0.55 stop 1.0% tgt 2.1% worst -5%             
+SELL body fixed all aligned+flow hourly                    n   933 win  33% gross   0.05 net  -0.11 t  -1.7 PF 0.86 stop 1.0% tgt 2.2% worst -4%              | n  1922 win  34% gross   0.11 net  -0.05 t  -0.7 PF 0.94 stop 1.0% tgt 2.1% worst -5%             
+     exits {'stop': 0.66, 'target': 0.34} entry-day exit 0.68 RR med 2.14 hourly resolved 0.99 gross lead needed 0.16
+SELL body fixed all aligned+flow strict                    n   958 win  18% gross  -0.44 net  -0.60 t -11.3 PF 0.37 stop 1.0% tgt 2.2% worst -4%              | n  1977 win  23% gross  -0.26 net  -0.42 t  -8.4 PF 0.54 stop 1.0% tgt 2.1% worst -5%             
+     exits {'stop': 0.78, 'target': 0.22} entry-day exit 0.8 RR med 2.15 hourly resolved 0.99 gross lead needed 0.16
+SELL body fixed all opposite hourly                        n   698 win  36% gross   0.07 net  -0.09 t  -0.9 PF 0.89 stop 1.0% tgt 1.9% worst -6%              | n   845 win  39% gross   0.18 net   0.02 t   0.2 PF 1.03 stop 1.0% tgt 1.9% worst -6%             
+SELL body fixed all opposite strict                        n   717 win  19% gross  -0.45 net  -0.61 t -10.0 PF 0.36 stop 1.0% tgt 1.9% worst -4%              | n   860 win  23% gross  -0.30 net  -0.46 t  -5.9 PF 0.49 stop 1.0% tgt 1.9% worst -6%             
+SELL body fixed fresh all hourly                           n  2768 win  35% gross   0.04 net  -0.12 t  -1.8 PF 0.85 stop 1.0% tgt 1.9% worst -14%             | n  4422 win  38% gross   0.15 net  -0.01 t  -0.1 PF 0.99 stop 1.0% tgt 1.9% worst -6%             
+SELL body fixed fresh all strict                           n  2774 win  17% gross  -0.52 net  -0.68 t -21.4 PF 0.31 stop 1.0% tgt 1.9% worst -14%             | n  4433 win  22% gross  -0.34 net  -0.50 t -11.6 PF 0.46 stop 1.0% tgt 1.9% worst -6%             
+SELL body fixed fresh aligned hourly                       n   380 win  37% gross   0.17 net   0.01 t   0.1 PF 1.01 stop 1.0% tgt 2.0% worst -2%              | n   665 win  40% gross   0.23 net   0.07 t   0.7 PF 1.10 stop 1.0% tgt 1.9% worst -4%             
+SELL body fixed fresh aligned strict                       n   380 win  18% gross  -0.43 net  -0.59 t  -7.8 PF 0.38 stop 1.0% tgt 2.0% worst -2%              | n   667 win  25% gross  -0.25 net  -0.41 t  -6.8 PF 0.53 stop 1.0% tgt 1.9% worst -4%             
+SELL body fixed fresh aligned+flow hourly                  n   221 win  43% gross   0.35 net   0.19 t   1.4 PF 1.28 stop 1.0% tgt 2.1% worst -2%              | n   402 win  38% gross   0.16 net   0.00 t   0.0 PF 1.00 stop 1.0% tgt 2.0% worst -4%             
+     exits {'stop': 0.6, 'target': 0.4} entry-day exit 0.61 RR med 2.01 hourly resolved 0.99 gross lead needed 0.16
+SELL body fixed fresh aligned+flow strict                  n   221 win  25% gross  -0.21 net  -0.37 t  -3.2 PF 0.58 stop 1.0% tgt 2.1% worst -1%              | n   402 win  24% gross  -0.29 net  -0.45 t  -5.7 PF 0.50 stop 1.0% tgt 2.0% worst -4%             
+     exits {'stop': 0.76, 'target': 0.24} entry-day exit 0.74 RR med 2.01 hourly resolved 0.99 gross lead needed 0.16
+SELL body fixed fresh opposite hourly                      n   313 win  38% gross   0.10 net  -0.06 t  -0.5 PF 0.92 stop 1.0% tgt 1.9% worst -6%              | n   352 win  37% gross   0.11 net  -0.05 t  -0.4 PF 0.94 stop 1.0% tgt 1.9% worst -4%             
+SELL body fixed fresh opposite strict                      n   313 win  20% gross  -0.40 net  -0.56 t  -7.2 PF 0.40 stop 1.0% tgt 1.9% worst -2%              | n   352 win  20% gross  -0.39 net  -0.55 t  -7.5 PF 0.41 stop 1.0% tgt 1.9% worst -2%             
+SELL body trail all aligned+flow hourly                    n   933 win  32% gross   0.04 net  -0.12 t  -1.8 PF 0.85 stop 1.0% tgt 2.2% worst -4%              | n  1922 win  34% gross   0.12 net  -0.04 t  -0.7 PF 0.94 stop 1.0% tgt 2.1% worst -5%             
+     exits {'stop': 0.67, 'target': 0.33} entry-day exit 0.68 RR med 2.14 hourly resolved 0.99 gross lead needed 0.16
+SELL body trail all aligned+flow strict                    n   958 win  18% gross  -0.44 net  -0.60 t -11.4 PF 0.37 stop 1.0% tgt 2.2% worst -4%              | n  1977 win  23% gross  -0.26 net  -0.42 t  -8.6 PF 0.53 stop 1.0% tgt 2.1% worst -5%             
+     exits {'stop': 0.79, 'target': 0.21} entry-day exit 0.8 RR med 2.15 hourly resolved 0.99 gross lead needed 0.16
+SELL body trail fresh aligned+flow hourly                  n   221 win  43% gross   0.35 net   0.19 t   1.4 PF 1.30 stop 1.0% tgt 2.1% worst -2%              | n   402 win  38% gross   0.16 net  -0.00 t  -0.0 PF 1.00 stop 1.0% tgt 2.0% worst -4%             
+     exits {'stop': 0.61, 'target': 0.39} entry-day exit 0.61 RR med 2.01 hourly resolved 0.99 gross lead needed 0.16
+SELL body trail fresh aligned+flow strict                  n   221 win  25% gross  -0.20 net  -0.36 t  -3.1 PF 0.58 stop 1.0% tgt 2.1% worst -1%              | n   402 win  23% gross  -0.30 net  -0.46 t  -5.8 PF 0.48 stop 1.0% tgt 2.0% worst -4%             
+     exits {'stop': 0.77, 'target': 0.23} entry-day exit 0.74 RR med 2.01 hourly resolved 0.99 gross lead needed 0.16
+   net at cost 0.12 / 0.16 / 0.22: [[np.float64(-0.07), np.float64(-0.11), np.float64(-0.17)], [np.float64(-0.01), np.float64(-0.05), np.float64(-0.11)]]
+   2% version, same period                                 n   187 win  27% gross  -0.47 net  -0.63 t  -2.7 PF 0.61 stop 2.0% tgt 3.6% worst -4%              | n   331 win  35% gross  -0.06 net  -0.22 t  -0.9 PF 0.85 stop 2.0% tgt 3.5% worst -6%             
+   random stocks, same sectors/day/stop/target: net 0.08 | 0.13
+  
+ === SELL stop = min(1%, 2-day lowhigh), RR>=1.5
+SELL lowhigh fixed all all hourly                          n  7031 win  34% gross   0.05 net  -0.11 t  -1.9 PF 0.87 stop 1.0% tgt 2.0% worst -14%             | n 11211 win  36% gross   0.12 net  -0.04 t  -0.8 PF 0.95 stop 1.0% tgt 2.0% worst -9%             
+SELL lowhigh fixed all all strict                          n  7555 win  17% gross  -0.49 net  -0.65 t -19.3 PF 0.34 stop 1.0% tgt 2.0% worst -14%             | n 12043 win  22% gross  -0.33 net  -0.49 t -14.6 PF 0.46 stop 1.0% tgt 2.0% worst -9%             
+SELL lowhigh fixed all aligned hourly                      n  1290 win  33% gross   0.04 net  -0.12 t  -1.9 PF 0.85 stop 1.0% tgt 2.1% worst -6%              | n  2443 win  36% gross   0.16 net   0.00 t   0.0 PF 1.00 stop 1.0% tgt 2.1% worst -5%             
+SELL lowhigh fixed all aligned strict                      n  1337 win  17% gross  -0.48 net  -0.64 t -15.4 PF 0.34 stop 1.0% tgt 2.1% worst -4%              | n  2534 win  24% gross  -0.24 net  -0.40 t  -9.2 PF 0.55 stop 1.0% tgt 2.1% worst -5%             
+SELL lowhigh fixed all aligned+flow hourly                 n   931 win  33% gross   0.05 net  -0.11 t  -1.7 PF 0.86 stop 1.0% tgt 2.2% worst -4%              | n  1917 win  34% gross   0.11 net  -0.05 t  -0.7 PF 0.94 stop 1.0% tgt 2.1% worst -5%             
+     exits {'stop': 0.66, 'target': 0.34} entry-day exit 0.68 RR med 2.14 hourly resolved 0.99 gross lead needed 0.16
+SELL lowhigh fixed all aligned+flow strict                 n   956 win  19% gross  -0.44 net  -0.60 t -11.3 PF 0.37 stop 1.0% tgt 2.2% worst -4%              | n  1972 win  23% gross  -0.25 net  -0.41 t  -8.4 PF 0.54 stop 1.0% tgt 2.1% worst -5%             
+     exits {'stop': 0.78, 'target': 0.22} entry-day exit 0.8 RR med 2.15 hourly resolved 0.99 gross lead needed 0.16
+SELL lowhigh fixed all opposite hourly                     n   695 win  36% gross   0.07 net  -0.09 t  -1.0 PF 0.88 stop 1.0% tgt 1.9% worst -6%              | n   841 win  39% gross   0.18 net   0.02 t   0.2 PF 1.03 stop 1.0% tgt 1.9% worst -6%             
+SELL lowhigh fixed all opposite strict                     n   714 win  18% gross  -0.45 net  -0.61 t -10.0 PF 0.36 stop 1.0% tgt 1.9% worst -4%              | n   856 win  23% gross  -0.30 net  -0.46 t  -5.9 PF 0.49 stop 1.0% tgt 1.9% worst -6%             
+SELL lowhigh fixed fresh all hourly                        n  2739 win  35% gross   0.04 net  -0.12 t  -1.8 PF 0.84 stop 1.0% tgt 1.9% worst -14%             | n  4377 win  38% gross   0.15 net  -0.01 t  -0.2 PF 0.99 stop 1.0% tgt 1.9% worst -6%             
+SELL lowhigh fixed fresh all strict                        n  2745 win  17% gross  -0.52 net  -0.68 t -21.4 PF 0.31 stop 1.0% tgt 1.9% worst -14%             | n  4388 win  22% gross  -0.34 net  -0.50 t -11.6 PF 0.46 stop 1.0% tgt 1.9% worst -6%             
+SELL lowhigh fixed fresh aligned hourly                    n   376 win  38% gross   0.17 net   0.01 t   0.1 PF 1.02 stop 1.0% tgt 2.0% worst -2%              | n   659 win  40% gross   0.23 net   0.07 t   0.7 PF 1.10 stop 1.0% tgt 2.0% worst -4%             
+SELL lowhigh fixed fresh aligned strict                    n   376 win  19% gross  -0.43 net  -0.59 t  -7.7 PF 0.38 stop 1.0% tgt 2.0% worst -2%              | n   661 win  25% gross  -0.26 net  -0.42 t  -6.8 PF 0.53 stop 1.0% tgt 2.0% worst -4%             
+SELL lowhigh fixed fresh aligned+flow hourly               n   219 win  42% gross   0.35 net   0.19 t   1.4 PF 1.28 stop 1.0% tgt 2.1% worst -2%              | n   398 win  38% gross   0.16 net   0.00 t   0.0 PF 1.00 stop 1.0% tgt 2.0% worst -4%             
+     exits {'stop': 0.6, 'target': 0.4} entry-day exit 0.6 RR med 2.01 hourly resolved 0.99 gross lead needed 0.16
+SELL lowhigh fixed fresh aligned+flow strict               n   219 win  25% gross  -0.21 net  -0.37 t  -3.1 PF 0.58 stop 1.0% tgt 2.1% worst -1%              | n   398 win  24% gross  -0.29 net  -0.45 t  -5.7 PF 0.50 stop 1.0% tgt 2.0% worst -4%             
+     exits {'stop': 0.76, 'target': 0.24} entry-day exit 0.74 RR med 2.01 hourly resolved 0.99 gross lead needed 0.16
+SELL lowhigh fixed fresh opposite hourly                   n   310 win  37% gross   0.09 net  -0.07 t  -0.6 PF 0.91 stop 1.0% tgt 1.9% worst -6%              | n   350 win  37% gross   0.12 net  -0.04 t  -0.4 PF 0.94 stop 1.0% tgt 1.9% worst -4%             
+SELL lowhigh fixed fresh opposite strict                   n   310 win  20% gross  -0.40 net  -0.56 t  -7.3 PF 0.40 stop 1.0% tgt 1.9% worst -2%              | n   350 win  20% gross  -0.39 net  -0.55 t  -7.4 PF 0.41 stop 1.0% tgt 1.9% worst -2%             
+SELL lowhigh trail all aligned+flow hourly                 n   931 win  33% gross   0.05 net  -0.11 t  -1.7 PF 0.86 stop 1.0% tgt 2.2% worst -4%              | n  1917 win  34% gross   0.12 net  -0.04 t  -0.7 PF 0.94 stop 1.0% tgt 2.1% worst -5%             
+     exits {'stop': 0.66, 'target': 0.34} entry-day exit 0.68 RR med 2.14 hourly resolved 0.99 gross lead needed 0.16
+SELL lowhigh trail all aligned+flow strict                 n   956 win  18% gross  -0.44 net  -0.60 t -11.3 PF 0.37 stop 1.0% tgt 2.2% worst -4%              | n  1972 win  23% gross  -0.25 net  -0.41 t  -8.4 PF 0.54 stop 1.0% tgt 2.1% worst -5%             
+     exits {'stop': 0.78, 'target': 0.22} entry-day exit 0.8 RR med 2.15 hourly resolved 0.99 gross lead needed 0.16
+SELL lowhigh trail fresh aligned+flow hourly               n   219 win  42% gross   0.35 net   0.19 t   1.4 PF 1.28 stop 1.0% tgt 2.1% worst -2%              | n   398 win  38% gross   0.16 net  -0.00 t  -0.0 PF 1.00 stop 1.0% tgt 2.0% worst -4%             
+     exits {'stop': 0.61, 'target': 0.39} entry-day exit 0.6 RR med 2.01 hourly resolved 0.99 gross lead needed 0.16
+SELL lowhigh trail fresh aligned+flow strict               n   219 win  25% gross  -0.20 net  -0.36 t  -3.1 PF 0.59 stop 1.0% tgt 2.1% worst -1%              | n   398 win  23% gross  -0.30 net  -0.46 t  -5.8 PF 0.49 stop 1.0% tgt 2.0% worst -4%             
+     exits {'stop': 0.76, 'target': 0.24} entry-day exit 0.74 RR med 2.01 hourly resolved 0.99 gross lead needed 0.16
+   net at cost 0.12 / 0.16 / 0.22: [[np.float64(-0.07), np.float64(-0.11), np.float64(-0.17)], [np.float64(-0.01), np.float64(-0.05), np.float64(-0.11)]]
+   2% version, same period                                 n   179 win  26% gross  -0.52 net  -0.68 t  -2.8 PF 0.59 stop 2.0% tgt 3.7% worst -4%              | n   317 win  33% gross  -0.12 net  -0.28 t  -1.1 PF 0.81 stop 2.0% tgt 3.5% worst -6%             
+   random stocks, same sectors/day/stop/target: net 0.14 | 0.13
+  
+ positive in both periods (aligned+flow, of 8): {'hourly': 2, 'strict': 0} {'hourly': [('SELL', 'body', False, 'fresh'), ('SELL', 'lowhigh', False, 'fresh')], 'strict': []}

@@ -56,6 +56,9 @@ public sealed class DatabaseMigrator
             Path.Combine(databaseRoot, "031_nifty_fno_universe.sql"),
             Path.Combine(databaseRoot, "032_intraday_15m.sql"),
             Path.Combine(databaseRoot, "033_nifty_momentum_v2.sql"),
+            Path.Combine(databaseRoot, "034_paper_trading.sql"),
+            Path.Combine(databaseRoot, "035_order_flow.sql"),
+            Path.Combine(databaseRoot, "036_strategy_wallets.sql"),
         };
 
         await using var conn = new NpgsqlConnection(_db.ConnectionString);

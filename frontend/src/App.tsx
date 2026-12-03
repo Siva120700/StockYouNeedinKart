@@ -1,4 +1,4 @@
-import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
+import { AppThemeProvider } from "./theme";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import ZenPrimaryLayout from "./zen_components/layout/ZenPrimaryLayout";
 import { ZenPrimaryLayoutProvider } from "./zen_components/layout/ZenPrimaryLayoutProvider";
@@ -17,26 +17,15 @@ import LiquiditySignalsPage from "./pages/LiquiditySignalsPage";
 import MomentumSignalsPage from "./pages/MomentumSignalsPage";
 import SpikeScanPage from "./pages/SpikeScanPage";
 import LtpPage from "./pages/LtpPage";
+import PaperTradingPage from "./pages/PaperTradingPage";
+import StrategyWalletsPage from "./pages/StrategyWalletsPage";
 import PositionsPage from "./pages/PositionsPage";
 import SignalsPage from "./pages/SignalsPage";
 
-const theme = createTheme({
-  palette: {
-    mode: "light",
-    primary: { main: "#1b5e40" },
-    secondary: { main: "#d4a017" },
-    background: { default: "#f5f7f6", paper: "#ffffff" },
-  },
-  typography: {
-    fontFamily: '"DM Sans", "Segoe UI", system-ui, sans-serif',
-  },
-  shape: { borderRadius: 8 },
-});
 
 export default function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
+    <AppThemeProvider>
       <BrowserRouter>
         <ZenPrimaryLayoutProvider>
           <ZenPrimaryLayout>
@@ -61,11 +50,16 @@ export default function App() {
               <Route path="/options-intraday" element={<OptionsIntradayPage />} />
               <Route path="/index-options" element={<IndexOptionsPage />} />
               <Route path="/backtest" element={<BacktestPage />} />
+              <Route path="/paper" element={<PaperTradingPage />} />
+              <Route path="/wallets" element={<StrategyWalletsPage />} />
+              <Route path="/claude-test/fresh-cross" element={<StrategyWalletsPage key="fresh_cross" only="fresh_cross" />} />
+              <Route path="/claude-test/smc" element={<StrategyWalletsPage key="smc" only="smc" />} />
+              <Route path="/claude-test/hourly-cross" element={<StrategyWalletsPage key="hourly_cross" only="hourly_cross" />} />
               <Route path="/positions" element={<PositionsPage />} />
             </Routes>
           </ZenPrimaryLayout>
         </ZenPrimaryLayoutProvider>
       </BrowserRouter>
-    </ThemeProvider>
+    </AppThemeProvider>
   );
 }

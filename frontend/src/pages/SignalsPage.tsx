@@ -345,8 +345,8 @@ export default function SignalsPage() {
       createHistoricalHitRateColumn<Signal>(hitRates, (r) => r.instrumentId),
       columnFactories.createStatusColumn<Signal>(
         {
-          buy: { label: "BUY", color: "#2e7d32" },
-          sell: { label: "SELL", color: "#c62828" },
+          buy: { label: "BUY", color: "#1f9d55" },
+          sell: { label: "SELL", color: "#e5484d" },
         },
         {
           field: "side",

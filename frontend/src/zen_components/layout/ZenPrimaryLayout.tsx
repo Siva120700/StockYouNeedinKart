@@ -10,9 +10,11 @@ import {
   ClickAwayListener,
   Stack,
   Typography,
+  Tooltip,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import { CaretDoubleRight } from "@phosphor-icons/react";
+import { CaretDoubleRight, Moon, Sun } from "@phosphor-icons/react";
+import { useThemeMode } from "../../theme";
 import { useZenPrimaryLayoutContext } from "./ZenPrimaryLayoutProvider";
 import LeftPanel from "./LeftPanel";
 import ZenBreadcrumbs from "../shared/ZenBreadcrumbs";
@@ -103,6 +105,19 @@ const StyledToolbar = styled(Toolbar)(({ theme }) => ({
 type ZenPrimaryLayoutProps = {
   children: React.ReactNode;
 };
+
+/** Switches the whole app between the light and dark (terminal) themes. */
+function ThemeToggle() {
+  const { mode, toggle } = useThemeMode();
+  const dark = mode === "dark";
+  return (
+    <Tooltip title={dark ? "Switch to light theme" : "Switch to dark theme"}>
+      <IconButton size="small" onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
+        {dark ? <Sun size={DEFAULT_ICON_SIZE} /> : <Moon size={DEFAULT_ICON_SIZE} />}
+      </IconButton>
+    </Tooltip>
+  );
+}
 
 const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
   const [leftOpenOnMobile, setLeftOpenOnMobile] = useState(true);
@@ -377,6 +392,7 @@ const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
                 <Stack direction="row" spacing={1} alignItems="center">
                   {breadcrumbActions}
                   <IstLiveClock />
+                  <ThemeToggle />
                   <PremiumCalculatorPopover />
                   <IndexOptionNotificationBell />
                   <ZenSyncStatusIcon isSyncing={isSyncing} />
@@ -392,7 +408,8 @@ const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
                 py={0.75}
                 sx={{
                   color: "text.primary",
-                  borderTop: "1px solid rgba(0, 0, 0, 0.04)",
+                  borderTop: 1,
+                  borderColor: "divider",
                 }}
               >
                 <Box sx={{ flex: 1, textAlign: "left", width: "100%" }}>
@@ -428,7 +445,7 @@ const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
             flexDirection: "column",
             px: { xs: 2, sm: 3 },
             py: 2,
-            bgcolor: "grey.50",
+            bgcolor: "background.default",
             "& > *": {
               flex: 1,
               minHeight: 0,

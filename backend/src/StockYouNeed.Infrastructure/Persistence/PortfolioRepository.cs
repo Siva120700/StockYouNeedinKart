@@ -231,6 +231,8 @@ public sealed class PortfolioRepository : IPortfolioRepository
         var signal = await GetSignalAsync(signalId, userId, ct)
                      ?? throw new InvalidOperationException("Signal not found.");
 
+        Application.Paper.TradeRules.EnsureEntry(signal.Side, signal.EntryPrice, signal.InitialStopLoss);
+
         const string sql = """
             INSERT INTO positions (
               user_id, instrument_id, signal_id, side, status,
@@ -267,15 +269,18 @@ public sealed class PortfolioRepository : IPortfolioRepository
         using var conn = _db.CreateConnection();
         await SetUserAsync(conn, userId);
 
-        var previous = await conn.ExecuteScalarAsync<decimal?>(new CommandDefinition(
+        var open = (await conn.QueryAsync<(decimal Stop, decimal Entry, string Side)>(new CommandDefinition(
             """
-            SELECT current_stop_loss FROM positions
+            SELECT current_stop_loss, entry_price, side::text FROM positions
             WHERE id = @positionId AND user_id = @userId AND status = 'open'
             """,
-            new { userId, positionId }, cancellationToken: ct));
+            new { userId, positionId }, cancellationToken: ct))).ToList();
 
-        if (previous is null)
+        if (open.Count == 0)
             throw new InvalidOperationException("Open position not found.");
+
+        decimal? previous = open[0].Stop;
+        Application.Paper.TradeRules.EnsureStopUpdate(open[0].Side, open[0].Entry, open[0].Stop, newStop);
 
         await conn.ExecuteAsync(new CommandDefinition(
             """
@@ -537,6 +542,8 @@ public sealed class PortfolioRepository : IPortfolioRepository
         var signal = await GetLiquiditySignalAsync(signalId, userId, ct)
                      ?? throw new InvalidOperationException("Liquidity signal not found.");
 
+        Application.Paper.TradeRules.EnsureEntry(signal.Side, signal.EntryPrice, signal.InitialStopLoss);
+
         const string sql = """
             INSERT INTO positions (
               user_id, instrument_id, signal_id, liquidity_signal_id, side, status,
@@ -573,6 +580,8 @@ public sealed class PortfolioRepository : IPortfolioRepository
     {
         var row = await tradeScore.GetScoreAsync(scoreId, userId, ct)
                   ?? throw new InvalidOperationException("Trade score row not found.");
+
+        Application.Paper.TradeRules.EnsureEntry(row.Side, row.EntryPrice, row.InitialStopLoss);
 
         const string sql = """
             INSERT INTO positions (
@@ -623,6 +632,8 @@ public sealed class PortfolioRepository : IPortfolioRepository
             liq.EntryPrice, liq.InitialStopLoss,
             out var entry, out var sl))
             throw new InvalidOperationException("Signals and Liquidity entries are not within 0.2%.");
+
+        Application.Paper.TradeRules.EnsureEntry(liq.Side, entry, sl);
 
         const string sql = """
             INSERT INTO positions (
@@ -794,6 +805,8 @@ public sealed class PortfolioRepository : IPortfolioRepository
     {
         var signal = await GetMomentumSignalAsync(signalId, userId, ct)
                      ?? throw new InvalidOperationException("Momentum signal not found.");
+
+        Application.Paper.TradeRules.EnsureEntry(signal.Side, signal.EntryPrice, signal.InitialStopLoss);
 
         const string sql = """
             INSERT INTO positions (

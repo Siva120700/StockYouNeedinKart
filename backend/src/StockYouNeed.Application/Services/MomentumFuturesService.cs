@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using StockYouNeed.Application.Abstractions;
 using StockYouNeed.Application.OptionsIntraday;
+using StockYouNeed.Application.OrderFlow;
 using StockYouNeed.Domain;
 
 namespace StockYouNeed.Application.Services;
@@ -78,9 +79,9 @@ public sealed class MomentumFuturesService
 
         await _nfo.UpdateNfoQuoteAsync(fut.SymbolToken, quote.Ltp, quote.Oi, ct);
 
-        var buildUp = ClassifyBuildUp(side, quote.Oi, fut.LastOi, result.PremiumPct);
+        var buildUp = FuturesBuildUp.Classify(quote.Ltp, fut.LastLtp, quote.Oi, fut.LastOi, result.PremiumPct);
         result.BuildUp = buildUp;
-        result.FuturesConflict = IsConflict(side, buildUp);
+        result.FuturesConflict = FuturesBuildUp.IsConflict(side, buildUp);
 
         // Map underlying levels → futures via constant basis (fut − spot).
         var basis = fl - (spot > 0 ? spot : entryPrice);
@@ -189,21 +190,4 @@ public sealed class MomentumFuturesService
             return new NfoQuoteSnapshot(null, null);
         }
     }
-
-    private static string ClassifyBuildUp(string side, long? newOi, long? oldOi, decimal? premiumPct)
-    {
-        if (newOi is null || oldOi is null || oldOi == 0)
-            return premiumPct is > 0 ? "premium_positive" : premiumPct is < 0 ? "premium_negative" : "oi_unknown";
-
-        var oiUp = newOi > oldOi;
-        if (side == SignalSides.Buy && oiUp) return "long_buildup";
-        if (side == SignalSides.Sell && oiUp) return "short_buildup";
-        if (side == SignalSides.Buy && !oiUp) return "long_unwinding";
-        if (side == SignalSides.Sell && !oiUp) return "short_covering";
-        return "oi_flat";
-    }
-
-    private static bool IsConflict(string side, string? buildUp) =>
-        (side == SignalSides.Buy && buildUp is "short_buildup")
-        || (side == SignalSides.Sell && buildUp is "long_buildup");
 }

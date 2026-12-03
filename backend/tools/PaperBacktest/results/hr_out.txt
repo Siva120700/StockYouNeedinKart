@@ -1,0 +1,165 @@
+207 stocks 2021-06-16 2026-11-27 jumps>25%: 0
+daily stocks 207 unmapped []
+stocks 206 sectors 14 usable stock-days 154261 share 0.977
+fresh hourly-close crosses 1 16544
+fresh hourly-close crosses -1 17114
+
+=== BUY | exit same day 15:15 | stop min(1%, 2-day) | RR>=1.5
+all                  n  1210 win  39% gross  0.046 net  -0.11 t  -2.3 PF 0.79 stop 1.0% tgt 2.0% worst -1% | n  1406 win  38% gross  0.024 net  -0.14 t  -3.7 PF 0.74 stop 1.0% tgt 1.9% worst -2%
+all +flow            n   320 win  38% gross  0.072 net  -0.09 t  -1.1 PF 0.85 stop 1.0% tgt 2.1% worst -1% | n   359 win  37% gross  0.007 net  -0.15 t  -2.6 PF 0.74 stop 1.0% tgt 1.9% worst -1%
+daily                n   174 win  33% gross -0.158 net  -0.32 t  -3.6 PF 0.49 stop 1.0% tgt 2.1% worst -1% | n   228 win  42% gross  0.112 net  -0.05 t  -0.5 PF 0.90 stop 1.0% tgt 1.9% worst -1%
+daily +flow          n    43 win  40% gross  0.016 net  -0.14 t  -0.7 PF 0.75 stop 1.0% tgt 2.3% worst -1% | n    62 win  39% gross  0.008 net  -0.15 t  -1.0 PF 0.74 stop 1.0% tgt 1.9% worst -1%
+                     random same minute: net -0.11 | -0.22   exits {'close': 0.43, 'stop': 0.42, 'target': 0.15}
+live                 n   280 win  35% gross  0.002 net  -0.16 t  -2.0 PF 0.73 stop 1.0% tgt 2.1% worst -1% | n   316 win  39% gross  0.037 net  -0.12 t  -1.7 PF 0.78 stop 1.0% tgt 1.9% worst -1%
+live +flow           n    88 win  27% gross -0.172 net  -0.33 t  -2.4 PF 0.54 stop 1.0% tgt 2.2% worst -1% | n   108 win  37% gross  0.029 net  -0.13 t  -1.2 PF 0.78 stop 1.0% tgt 1.9% worst -1%
+                     random same minute: net -0.37 | -0.19   exits {'stop': 0.49, 'close': 0.37, 'target': 0.13, 'time': 0.01}
+both                 n    55 win  27% gross -0.240 net  -0.40 t  -2.6 PF 0.41 stop 1.0% tgt 2.3% worst -1% | n    62 win  40% gross  0.057 net  -0.10 t  -0.8 PF 0.81 stop 1.0% tgt 1.9% worst -1%
+both +flow           n    20 win  30% gross -0.095 net  -0.26 t  -0.9 PF 0.63 stop 1.0% tgt 2.3% worst -1% | n    21 win  33% gross -0.189 net  -0.35 t  -1.5 PF 0.45 stop 1.0% tgt 1.9% worst -1%
+                     random same minute: net -0.18 | -0.50   exits {'stop': 0.51, 'close': 0.39, 'target': 0.1}
+live-opposite        n    67 win  28% gross -0.221 net  -0.38 t  -2.9 PF 0.42 stop 1.0% tgt 1.9% worst -1% | n    91 win  32% gross -0.016 net  -0.18 t  -1.3 PF 0.69 stop 1.0% tgt 1.9% worst -1%
+live-opposite +flow  n    15 win  27% gross -0.285 net  -0.45 t  -1.8 PF 0.36 stop 1.0% tgt 1.9% worst -1% | n    23 win  17% gross -0.420 net  -0.58 t  -3.2 PF 0.22 stop 1.0% tgt 2.1% worst -1%
+
+=== BUY | exit same day 15:15 | stop min(2%, 2-day) | RR>=1.5
+all                  n   202 win  42% gross  0.126 net  -0.03 t  -0.2 PF 0.95 stop 2.0% tgt 3.5% worst -2% | n   148 win  34% gross -0.114 net  -0.27 t  -2.5 PF 0.57 stop 2.0% tgt 3.2% worst -2%
+all +flow            n    57 win  47% gross  0.486 net   0.33 t   1.0 PF 1.46 stop 2.0% tgt 3.6% worst -2% | n    35 win  34% gross -0.226 net  -0.39 t  -1.5 PF 0.52 stop 2.0% tgt 3.3% worst -2%
+daily                n    31 win  32% gross -0.301 net  -0.46 t  -1.3 PF 0.45 stop 2.0% tgt 3.7% worst -2% | n    36 win  31% gross -0.065 net  -0.22 t  -0.8 PF 0.67 stop 2.0% tgt 3.2% worst -2%
+daily +flow          n     8 | n     6
+                     random same minute: net -0.18 | 0.19   exits {'close': 0.57, 'stop': 0.29, 'target': 0.14}
+live                 n    40 win  38% gross  0.081 net  -0.08 t  -0.2 PF 0.90 stop 2.0% tgt 3.5% worst -2% | n    30 win  47% gross  0.075 net  -0.09 t  -0.3 PF 0.87 stop 2.0% tgt 3.3% worst -2%
+live +flow           n    17 win  35% gross -0.006 net  -0.17 t  -0.3 PF 0.84 stop 2.0% tgt 3.9% worst -2% | n    10
+                     random same minute: net -0.30 | 0.10   exits {'close': 0.48, 'stop': 0.37, 'target': 0.11, 'time': 0.04}
+both                 n     8 | n    11
+both +flow           n     5 | n     1
+                     random same minute: net -0.48 | -0.42   exits {'stop': 0.5, 'close': 0.33, 'target': 0.17}
+live-opposite        n    10 | n    14
+live-opposite +flow  n     2 | n     4
+
+=== BUY | exit up to 5 days | stop min(1%, 2-day) | RR>=1.5
+all                  n  1202 win  39% gross  0.241 net   0.07 t   0.8 PF 1.09 stop 1.0% tgt 2.0% worst -9% | n  1400 win  34% gross  0.046 net  -0.13 t  -2.1 PF 0.83 stop 1.0% tgt 1.9% worst -4%
+all +flow            n   318 win  40% gross  0.279 net   0.11 t   0.9 PF 1.14 stop 1.0% tgt 2.1% worst -9% | n   359 win  33% gross  0.019 net  -0.15 t  -1.9 PF 0.81 stop 1.0% tgt 1.9% worst -3%
+daily                n   173 win  31% gross  0.007 net  -0.17 t  -1.4 PF 0.79 stop 1.0% tgt 2.1% worst -2% | n   228 win  38% gross  0.200 net   0.02 t   0.2 PF 1.03 stop 1.0% tgt 1.9% worst -3%
+daily +flow          n    43 win  42% gross  0.362 net   0.19 t   0.7 PF 1.28 stop 1.0% tgt 2.3% worst -1% | n    62 win  39% gross  0.201 net   0.03 t   0.2 PF 1.04 stop 1.0% tgt 1.9% worst -1%
+                     random same minute: net -0.10 | -0.27   exits {'stop': 0.59, 'target': 0.4, 'time': 0.01}
+live                 n   279 win  33% gross  0.062 net  -0.11 t  -1.1 PF 0.86 stop 1.0% tgt 2.1% worst -9% | n   315 win  33% gross -0.026 net  -0.20 t  -2.6 PF 0.75 stop 1.0% tgt 1.9% worst -4%
+live +flow           n    87 win  31% gross  0.008 net  -0.16 t  -0.9 PF 0.82 stop 1.0% tgt 2.2% worst -9% | n   108 win  35% gross  0.054 net  -0.12 t  -0.8 PF 0.85 stop 1.0% tgt 1.9% worst -3%
+                     random same minute: net -0.36 | -0.22   exits {'stop': 0.67, 'target': 0.33}
+both                 n    55 win  25% gross -0.199 net  -0.38 t  -2.1 PF 0.58 stop 1.0% tgt 2.3% worst -2% | n    62 win  39% gross  0.157 net  -0.02 t  -0.1 PF 0.98 stop 1.0% tgt 1.9% worst -1%
+both +flow           n    20 win  45% gross  0.505 net   0.33 t   1.0 PF 1.52 stop 1.0% tgt 2.3% worst -1% | n    21 win  33% gross -0.006 net  -0.18 t  -0.6 PF 0.77 stop 1.0% tgt 1.9% worst -1%
+                     random same minute: net -0.20 | -0.42   exits {'stop': 0.61, 'target': 0.39}
+live-opposite        n    67 win  28% gross -0.175 net  -0.35 t  -2.2 PF 0.59 stop 1.0% tgt 1.9% worst -1% | n    91 win  29% gross -0.098 net  -0.27 t  -1.6 PF 0.69 stop 1.0% tgt 1.9% worst -3%
+live-opposite +flow  n    15 win  27% gross -0.291 net  -0.46 t  -1.5 PF 0.46 stop 1.0% tgt 1.9% worst -1% | n    23 win  13% gross -0.637 net  -0.81 t  -2.9 PF 0.28 stop 1.0% tgt 2.1% worst -3%
+
+=== BUY | exit up to 5 days | stop min(2%, 2-day) | RR>=1.5
+all                  n   200 win  51% gross  0.959 net   0.77 t   2.4 PF 1.76 stop 2.0% tgt 3.5% worst -4% | n   147 win  33% gross  0.002 net  -0.19 t  -0.9 PF 0.86 stop 2.0% tgt 3.2% worst -9%
+all +flow            n    57 win  49% gross  0.901 net   0.71 t   1.4 PF 1.63 stop 2.0% tgt 3.6% worst -4% | n    34 win  35% gross  0.063 net  -0.13 t  -0.3 PF 0.90 stop 2.0% tgt 3.2% worst -2%
+daily                n    31 win  52% gross  0.844 net   0.65 t   1.2 PF 1.59 stop 2.0% tgt 3.7% worst -4% | n    36 win  31% gross -0.017 net  -0.21 t  -0.5 PF 0.83 stop 2.0% tgt 3.2% worst -3%
+daily +flow          n     8 | n     6
+                     random same minute: net -0.06 | 0.08   exits {'target': 0.5, 'stop': 0.36, 'time': 0.14}
+live                 n    40 win  35% gross  0.089 net  -0.09 t  -0.2 PF 0.93 stop 2.0% tgt 3.5% worst -2% | n    30 win  27% gross -0.291 net  -0.48 t  -1.1 PF 0.65 stop 2.0% tgt 3.3% worst -3%
+live +flow           n    17 win  41% gross  0.511 net   0.33 t   0.5 PF 1.26 stop 2.0% tgt 3.9% worst -2% | n    10
+                     random same minute: net 0.62 | -0.58   exits {'stop': 0.59, 'target': 0.37, 'time': 0.04}
+both                 n     8 | n    11
+both +flow           n     5 | n     1
+                     random same minute: net -0.93 | 1.14   exits {'stop': 0.5, 'target': 0.33, 'time': 0.17}
+live-opposite        n    10 | n    14
+live-opposite +flow  n     2 | n     4
+
+=== SELL | exit same day 15:15 | stop min(1%, 2-day) | RR>=1.5
+all                  n   740 win  42% gross  0.074 net  -0.09 t  -1.0 PF 0.84 stop 1.0% tgt 1.9% worst -1% | n  1297 win  38% gross -0.042 net  -0.20 t  -4.3 PF 0.63 stop 1.0% tgt 1.9% worst -2%
+all +flow            n   103 win  44% gross  0.138 net  -0.02 t  -0.2 PF 0.96 stop 1.0% tgt 1.9% worst -1% | n   173 win  39% gross  0.012 net  -0.15 t  -1.5 PF 0.74 stop 1.0% tgt 1.9% worst -1%
+daily                n   102 win  53% gross  0.209 net   0.05 t   0.5 PF 1.12 stop 1.0% tgt 2.0% worst -1% | n   222 win  36% gross -0.068 net  -0.23 t  -2.5 PF 0.58 stop 1.0% tgt 1.9% worst -1%
+daily +flow          n    17 win  53% gross  0.264 net   0.10 t   0.4 PF 1.26 stop 1.0% tgt 2.0% worst -1% | n    30 win  37% gross -0.074 net  -0.23 t  -1.0 PF 0.61 stop 1.0% tgt 1.9% worst -1%
+                     random same minute: net -0.12 | -0.04   exits {'close': 0.49, 'stop': 0.36, 'target': 0.15}
+live                 n   138 win  46% gross  0.214 net   0.05 t   0.5 PF 1.11 stop 1.0% tgt 1.9% worst -1% | n   255 win  36% gross -0.095 net  -0.25 t  -3.9 PF 0.53 stop 1.0% tgt 1.9% worst -1%
+live +flow           n    23 win  43% gross  0.119 net  -0.04 t  -0.2 PF 0.92 stop 1.0% tgt 2.0% worst -1% | n    30 win  47% gross  0.025 net  -0.14 t  -0.8 PF 0.71 stop 1.0% tgt 1.9% worst -1%
+                     random same minute: net -0.02 | -0.18   exits {'close': 0.49, 'stop': 0.36, 'target': 0.15}
+both                 n    15 win  53% gross  0.337 net   0.18 t   0.6 PF 1.50 stop 1.0% tgt 2.1% worst -1% | n    59 win  37% gross -0.109 net  -0.27 t  -1.6 PF 0.53 stop 1.0% tgt 1.8% worst -1%
+both +flow           n     5 | n    10
+                     random same minute: net 0.69 | -0.29   exits {'close': 0.53, 'stop': 0.33, 'target': 0.13}
+live-opposite        n   109 win  50% gross  0.236 net   0.08 t   0.6 PF 1.19 stop 1.0% tgt 2.0% worst -1% | n   104 win  38% gross  0.048 net  -0.11 t  -1.0 PF 0.79 stop 1.0% tgt 1.8% worst -1%
+live-opposite +flow  n    12 | n    15 win  47% gross  0.029 net  -0.13 t  -0.4 PF 0.79 stop 1.0% tgt 2.2% worst -1%
+
+=== SELL | exit same day 15:15 | stop min(2%, 2-day) | RR>=1.5
+all                  n    80 win  46% gross  0.048 net  -0.11 t  -0.6 PF 0.82 stop 2.0% tgt 3.4% worst -2% | n   122 win  34% gross -0.265 net  -0.42 t  -3.1 PF 0.46 stop 2.0% tgt 3.4% worst -2%
+all +flow            n    15 win  47% gross -0.011 net  -0.17 t  -0.4 PF 0.74 stop 2.0% tgt 3.9% worst -2% | n    24 win  33% gross  0.157 net  -0.00 t  -0.0 PF 1.00 stop 2.0% tgt 3.6% worst -2%
+daily                n    21 win  71% gross  0.289 net   0.13 t   0.4 PF 1.40 stop 2.0% tgt 3.4% worst -2% | n    25 win  32% gross -0.306 net  -0.47 t  -2.2 PF 0.37 stop 2.0% tgt 3.4% worst -2%
+daily +flow          n     4 | n     4
+                     random same minute: net 0.63 | -0.40   exits {'close': 1.0}
+live                 n    16 win  56% gross  0.480 net   0.32 t   0.8 PF 2.05 stop 2.0% tgt 3.3% worst -2% | n    30 win  23% gross -0.566 net  -0.73 t  -2.5 PF 0.28 stop 2.0% tgt 3.5% worst -2%
+live +flow           n     6 | n     3
+                     random same minute: net 0.14 | 0.25   exits {'close': 0.67, 'stop': 0.33}
+both                 n     5 | n     8
+both +flow           n     3 | n     0
+                     random same minute: net -0.64 | nan   exits {'close': 1.0}
+live-opposite        n     8 | n     9
+live-opposite +flow  n     1 | n     2
+
+=== SELL | exit up to 5 days | stop min(1%, 2-day) | RR>=1.5
+all                  n   739 win  34% gross  0.019 net  -0.14 t  -1.2 PF 0.82 stop 1.0% tgt 1.9% worst -6% | n  1297 win  34% gross  0.023 net  -0.14 t  -2.3 PF 0.83 stop 1.0% tgt 1.9% worst -4%
+all +flow            n   103 win  36% gross  0.228 net   0.07 t   0.4 PF 1.09 stop 1.0% tgt 1.9% worst -2% | n   173 win  35% gross  0.085 net  -0.07 t  -0.5 PF 0.91 stop 1.0% tgt 1.9% worst -3%
+daily                n   102 win  37% gross  0.239 net   0.08 t   0.4 PF 1.11 stop 1.0% tgt 2.0% worst -2% | n   222 win  34% gross -0.014 net  -0.17 t  -1.4 PF 0.79 stop 1.0% tgt 1.9% worst -4%
+daily +flow          n    17 win  47% gross  0.956 net   0.80 t   1.2 PF 2.22 stop 1.0% tgt 2.0% worst -2% | n    30 win  30% gross -0.231 net  -0.39 t  -1.2 PF 0.60 stop 1.0% tgt 1.9% worst -3%
+                     random same minute: net -0.49 | -0.22   exits {'stop': 0.64, 'target': 0.36}
+live                 n   138 win  35% gross  0.012 net  -0.15 t  -1.1 PF 0.82 stop 1.0% tgt 1.9% worst -5% | n   255 win  35% gross  0.056 net  -0.10 t  -0.8 PF 0.87 stop 1.0% tgt 1.9% worst -4%
+live +flow           n    23 win  43% gross  0.398 net   0.24 t   0.7 PF 1.36 stop 1.0% tgt 2.0% worst -1% | n    30 win  47% gross  0.382 net   0.22 t   0.7 PF 1.35 stop 1.0% tgt 1.9% worst -2%
+                     random same minute: net -0.03 | -0.34   exits {'stop': 0.55, 'target': 0.43, 'time': 0.02}
+both                 n    15 win  33% gross  0.058 net  -0.10 t  -0.3 PF 0.87 stop 1.0% tgt 2.1% worst -2% | n    59 win  32% gross -0.069 net  -0.23 t  -0.8 PF 0.72 stop 1.0% tgt 1.8% worst -2%
+both +flow           n     5 | n    10
+                     random same minute: net 0.42 | -0.36   exits {'stop': 0.6, 'target': 0.4}
+live-opposite        n   109 win  39% gross  0.162 net   0.00 t   0.0 PF 1.00 stop 1.0% tgt 2.0% worst -6% | n   104 win  36% gross  0.031 net  -0.13 t  -0.9 PF 0.83 stop 1.0% tgt 1.8% worst -3%
+live-opposite +flow  n    12 | n    15 win  27% gross -0.159 net  -0.32 t  -0.7 PF 0.66 stop 1.0% tgt 2.2% worst -3%
+
+=== SELL | exit up to 5 days | stop min(2%, 2-day) | RR>=1.5
+all                  n    80 win  28% gross -0.504 net  -0.66 t  -2.1 PF 0.56 stop 2.0% tgt 3.4% worst -3% | n   122 win  35% gross -0.105 net  -0.26 t  -1.1 PF 0.81 stop 2.0% tgt 3.4% worst -4%
+all +flow            n    15 win  40% gross  0.503 net   0.34 t   0.5 PF 1.27 stop 2.0% tgt 3.9% worst -2% | n    24 win  42% gross  0.271 net   0.11 t   0.2 PF 1.09 stop 2.0% tgt 3.6% worst -4%
+daily                n    21 win  29% gross -0.540 net  -0.70 t  -1.8 PF 0.53 stop 2.0% tgt 3.4% worst -3% | n    25 win  28% gross -0.543 net  -0.70 t  -1.7 PF 0.51 stop 2.0% tgt 3.4% worst -3%
+daily +flow          n     4 | n     4
+                     random same minute: net -0.67 | -1.13   exits {'stop': 0.75, 'target': 0.12, 'time': 0.12}
+live                 n    16 win  31% gross -0.284 net  -0.44 t  -0.6 PF 0.69 stop 2.0% tgt 3.3% worst -3% | n    30 win  27% gross -0.362 net  -0.52 t  -1.2 PF 0.66 stop 2.0% tgt 3.5% worst -2%
+live +flow           n     6 | n     3
+                     random same minute: net -0.87 | 1.00   exits {'stop': 0.67, 'target': 0.33}
+both                 n     5 | n     8
+both +flow           n     3 | n     0
+                     random same minute: net -1.91 | nan   exits {'stop': 0.67, 'target': 0.33}
+live-opposite        n     8 | n     9
+live-opposite +flow  n     1 | n     2
+
+sector+flow variants 24 positive in both periods 2
+room left at entry as % of planned move 1 median 0.64 share RR>=1.5 0.16
+room left at entry as % of planned move -1 median 0.65 share RR>=1.5 0.12
+
+PLAN after 2026-11-27 sector scores {'NIFTYIT': 63.0, 'NIFTYREALTY': 62.0, 'NIFTYHEALTHCARE': 62.0, 'NIFTYPHARMA': 56.0, 'NIFTYFINSERVICE': 53.0, 'NIFTYFMCG': 48.0, 'NIFTYPVTBANK': 46.0, 'NIFTYINFRA': 44.0, 'NIFTYMETAL': 43.0, 'NIFTYCONSUMER': 42.0, 'NIFTYPSUBANK': 41.0, 'NIFTYBANK': 37.0, 'NIFTYAUTO': 33.0, 'NIFTYENERGY': 27.0}
+    symbol      sector side    close  trigger     stop   target   rr  worst_entry
+   COFORGE     NIFTYIT  BUY  2071.00  2120.20  2099.00  2192.64 3.42      2160.24
+       TCS     NIFTYIT  BUY  2572.50  2640.30  2613.90  2721.09 3.06      2680.88
+      INFY     NIFTYIT  BUY  1151.30  1185.00  1173.15  1221.18 3.05      1203.13
+   HCLTECH     NIFTYIT  BUY  1424.10  1468.60  1453.91  1509.83 2.81      1487.52
+PERSISTENT     NIFTYIT  BUY  6320.00  6320.00  6256.80  6493.95 2.75      6397.98
+     WIPRO     NIFTYIT  BUY   192.10   197.40   195.43   202.37 2.52       199.38
+  KPITTECH     NIFTYIT  BUY   520.00   528.70   523.41   540.10 2.16       532.11
+   MPHASIS     NIFTYIT  BUY  2441.20  2574.90  2549.15  2629.16 2.11      2590.31
+      OFSS     NIFTYIT  BUY  9250.00  9473.00  9378.27  9612.77 1.48      9470.71
+PHOENIXLTD NIFTYREALTY  BUY  2229.70  2327.90  2304.62  2365.26 1.60      2330.31
+      NBCC NIFTYREALTY  BUY    75.51    77.27    76.50    78.32 1.36        77.17
+  SONACOMS   NIFTYAUTO SELL   879.00   846.75   855.22   832.34 1.70       845.01
+      TMPV   NIFTYAUTO SELL   258.00   257.50   260.08   253.82 1.43       257.68
+  UNOMINDA   NIFTYAUTO SELL  1354.00  1353.00  1366.53  1334.07 1.40      1354.39
+  FORCEMOT   NIFTYAUTO SELL 20179.00 20075.00 20275.75 19865.82 1.04     20168.35
+  TVSMOTOR   NIFTYAUTO SELL  4526.50  4517.00  4562.17  4471.45 1.01      4539.55
+BHARATFORG   NIFTYAUTO SELL  1771.00  1723.30  1740.53  1706.39 0.98      1732.37
+  BOSCHLTD   NIFTYAUTO SELL 49170.00 48610.00 49096.10 48202.81 0.84     48936.86
+   TIINDIA   NIFTYAUTO SELL  2243.20  2188.10  2209.98  2170.66 0.80      2203.72
+HEROMOTOCO   NIFTYAUTO SELL  5701.00  5700.00  5757.00  5657.77 0.74      5743.93
+ TATAPOWER NIFTYENERGY SELL   320.05   319.30   322.49   313.48 1.82       318.25
+ JSWENERGY NIFTYENERGY SELL   485.00   481.10   485.91   472.80 1.73       480.00
+  INOXWIND NIFTYENERGY SELL    53.35    52.36    52.88    51.59 1.47        52.38
+ADANIPOWER NIFTYENERGY SELL   205.25   204.65   206.70   201.85 1.37       204.92
+ POWERGRID NIFTYENERGY SELL   268.20   265.05   267.70   261.80 1.22       265.79
+      NHPC NIFTYENERGY SELL    75.65    75.51    75.90    75.04 1.20        76.18
+  RELIANCE NIFTYENERGY SELL  1382.60  1361.80  1375.42  1346.96 1.09      1367.47
+WAAREEENER NIFTYENERGY SELL  2377.00  2372.20  2395.00  2349.73 0.99      2385.51
+      NTPC NIFTYENERGY SELL   319.75   316.95   320.12   314.03 0.92       318.81
+    SUZLON NIFTYENERGY SELL    36.38    35.90    36.26    35.58 0.89        36.12
+ COALINDIA NIFTYENERGY SELL   388.85   384.30   388.14   381.12 0.83       386.92
+       OIL NIFTYENERGY SELL   433.45   425.50   429.76   422.16 0.78       428.59
+      ONGC NIFTYENERGY SELL   224.31   222.00   224.22   220.76 0.56       224.12

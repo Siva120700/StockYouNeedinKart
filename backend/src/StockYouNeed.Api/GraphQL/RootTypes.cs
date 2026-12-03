@@ -7,6 +7,28 @@ namespace StockYouNeed.Api.GraphQL;
 
 public sealed class Query
 {
+    /// <summary>Live paper wallets (Rs 3,00,000 each) for the order-flow strategies. Shared, not per user.</summary>
+    public async Task<IReadOnlyList<Application.OrderFlow.StrategyWalletView>> StrategyWallets(
+        [Service] Application.OrderFlow.IOrderFlowRepository flow,
+        CancellationToken ct)
+        => await flow.WalletViewsAsync(ct);
+
+    /// <summary>Manual scan: today's setups for one Claude Test strategy, from the last completed session. Read only.</summary>
+    public async Task<Application.OrderFlow.ClaudeTestScan> ClaudeTestScan(
+        string strategy,
+        [Service] Application.OrderFlow.ClaudeTestScanner scanner,
+        CancellationToken ct)
+    {
+        try { return await scanner.ScanAsync(strategy, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { throw new GraphQLException(ex.Message); }
+    }
+
+    public async Task<IReadOnlyList<Application.Paper.PaperWalletView>> PaperWallets(
+        [Service] ICurrentUserAccessor user,
+        [Service] Application.Paper.PaperTradingService paper,
+        CancellationToken ct)
+        => await paper.GetAsync(user.UserId, ct);
+
     public async Task<UserRow?> Me(
         [Service] ICurrentUserAccessor user,
         [Service] IPortfolioRepository portfolio,
@@ -373,6 +395,49 @@ public sealed class Query
 
 public sealed class Mutation
 {
+    /// <summary>Shows trading-rule rejections to the user instead of a generic execution error.</summary>
+    private static async Task<T> Rule<T>(Func<Task<T>> action)
+    {
+        try { return await action(); }
+        catch (InvalidOperationException ex) { throw new GraphQLException(ex.Message); }
+    }
+
+    /// <summary>Starts a Rs 3,00,000 wallet for the strategy; an existing one loses its history.</summary>
+    public async Task<Application.Paper.PaperWalletView> ResetPaperWallet(
+        string strategy,
+        [Service] ICurrentUserAccessor user,
+        [Service] Application.Paper.PaperTradingService paper,
+        CancellationToken ct)
+    {
+        try { return await paper.ResetAsync(user.UserId, strategy, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { throw new GraphQLException(ex.Message); }
+    }
+
+    public async Task<IReadOnlyList<Application.Paper.PaperWalletView>> AdvancePaperWallets(
+        [Service] ICurrentUserAccessor user,
+        [Service] Application.Paper.PaperTradingService paper,
+        CancellationToken ct)
+    {
+        try
+        {
+            await paper.AdvanceAllAsync(ct);
+            return await paper.GetAsync(user.UserId, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException) { throw new GraphQLException(ex.Message); }
+    }
+
+    public async Task<Application.Paper.PaperBacktestResult> RunPaperBacktest(
+        string strategy,
+        DateOnly from,
+        DateOnly to,
+        [Service] ICurrentUserAccessor user,
+        [Service] Application.Paper.PaperTradingService paper,
+        CancellationToken ct)
+    {
+        try { return await paper.BacktestAsync(user.UserId, strategy, from, to, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { throw new GraphQLException(ex.Message); }
+    }
+
     public async Task<AnalysisRunRow> RunAnalysis(
         bool includeNifty50,
         bool includeNifty100,
@@ -518,8 +583,8 @@ public sealed class Mutation
         [Service] ICurrentUserAccessor user,
         [Service] IPortfolioRepository portfolio,
         CancellationToken ct)
-        => await portfolio.OpenPositionFromSignalAsync(
-            user.UserId, signalId, quantityLots <= 0 ? 1 : quantityLots, ct);
+        => await Rule(async () => await portfolio.OpenPositionFromSignalAsync(
+            user.UserId, signalId, quantityLots <= 0 ? 1 : quantityLots, ct));
 
     public async Task<Guid> OpenPositionFromLiquiditySignal(
         Guid signalId,
@@ -527,8 +592,8 @@ public sealed class Mutation
         [Service] ICurrentUserAccessor user,
         [Service] IPortfolioRepository portfolio,
         CancellationToken ct)
-        => await portfolio.OpenPositionFromLiquiditySignalAsync(
-            user.UserId, signalId, quantityLots <= 0 ? 1 : quantityLots, ct);
+        => await Rule(async () => await portfolio.OpenPositionFromLiquiditySignalAsync(
+            user.UserId, signalId, quantityLots <= 0 ? 1 : quantityLots, ct));
 
     public async Task<Guid> OpenPositionFromMomentumSignal(
         Guid signalId,
@@ -536,8 +601,8 @@ public sealed class Mutation
         [Service] ICurrentUserAccessor user,
         [Service] IPortfolioRepository portfolio,
         CancellationToken ct)
-        => await portfolio.OpenPositionFromMomentumSignalAsync(
-            user.UserId, signalId, quantityLots <= 0 ? 1 : quantityLots, ct);
+        => await Rule(async () => await portfolio.OpenPositionFromMomentumSignalAsync(
+            user.UserId, signalId, quantityLots <= 0 ? 1 : quantityLots, ct));
 
     public async Task<Guid> OpenPositionFromConfluence(
         Guid liquiditySignalId,
@@ -546,8 +611,8 @@ public sealed class Mutation
         [Service] ICurrentUserAccessor user,
         [Service] IPortfolioRepository portfolio,
         CancellationToken ct)
-        => await portfolio.OpenPositionFromConfluenceAsync(
-            user.UserId, liquiditySignalId, analysisSignalId, quantityLots <= 0 ? 1 : quantityLots, ct);
+        => await Rule(async () => await portfolio.OpenPositionFromConfluenceAsync(
+            user.UserId, liquiditySignalId, analysisSignalId, quantityLots <= 0 ? 1 : quantityLots, ct));
 
     public async Task<Guid> OpenPositionFromTradeScore(
         Guid scoreId,
@@ -556,8 +621,8 @@ public sealed class Mutation
         [Service] ITradeScoreRepository tradeScore,
         [Service] IPortfolioRepository portfolio,
         CancellationToken ct)
-        => await portfolio.OpenPositionFromTradeScoreAsync(
-            user.UserId, scoreId, quantityLots <= 0 ? 1 : quantityLots, tradeScore, ct);
+        => await Rule(async () => await portfolio.OpenPositionFromTradeScoreAsync(
+            user.UserId, scoreId, quantityLots <= 0 ? 1 : quantityLots, tradeScore, ct));
 
     public async Task<bool> UpdateStopLoss(
         Guid positionId,
@@ -566,7 +631,7 @@ public sealed class Mutation
         [Service] IPortfolioRepository portfolio,
         CancellationToken ct)
     {
-        await portfolio.UpdateStopLossAsync(user.UserId, positionId, newStop, ct);
+        await Rule(async () => { await portfolio.UpdateStopLossAsync(user.UserId, positionId, newStop, ct); return true; });
         return true;
     }
 

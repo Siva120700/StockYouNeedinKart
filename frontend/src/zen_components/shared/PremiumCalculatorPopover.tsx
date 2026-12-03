@@ -140,7 +140,7 @@ export default function PremiumCalculatorPopover() {
           <Divider />
           <Box
             sx={{
-              bgcolor: "grey.50",
+              bgcolor: "action.hover",
               borderRadius: 1,
               p: 1.5,
               border: "1px solid",

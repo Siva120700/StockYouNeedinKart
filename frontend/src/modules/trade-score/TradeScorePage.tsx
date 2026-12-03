@@ -243,8 +243,8 @@ export default function TradeScorePage() {
       createHistoricalHitRateColumn<TradeConfidenceScore>(hitRates, (r) => r.instrumentId),
       columnFactories.createStatusColumn<TradeConfidenceScore>(
         {
-          buy: { label: "BUY", color: "#2e7d32" },
-          sell: { label: "SELL", color: "#c62828" },
+          buy: { label: "BUY", color: "#1f9d55" },
+          sell: { label: "SELL", color: "#e5484d" },
         },
         { field: "side", headerName: "Side", width: 90, getValue: (r) => r.side },
       ),

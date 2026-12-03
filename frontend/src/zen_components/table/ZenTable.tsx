@@ -351,7 +351,7 @@ export function ZenTable<T>({
                     </TableRow>
                     {expanded ? (
                       <TableRow>
-                        <TableCell colSpan={colSpan} sx={{ py: 0, px: 0, bgcolor: "grey.50" }}>
+                        <TableCell colSpan={colSpan} sx={{ py: 0, px: 0, bgcolor: "action.hover" }}>
                           <Box sx={{ px: 2, pr: 4, py: 1.5 }}>
                             {renderExpandedRow(row)}
                           </Box>

@@ -1,0 +1,118 @@
+207 stocks 2021-06-16 2026-11-27 jumps>25%: 0
+daily stocks 207 unmapped []
+
+##### DAILY: 22299 trades, all setups
+-- 1 Sweep + reclaim BUY
+   sector-aligned n   232 win  36% gross   0.34 net   0.08 t   0.3 PF 1.06 R  -0.11 stop 1.7% | n   159 win  33% gross   0.19 net  -0.08 t  -0.2 PF 0.95 R  -0.21 stop 1.9%
+   all sectors    n  2330 win  36% gross   0.42 net   0.18 t   0.9 PF 1.13 R  -0.12 stop 1.7% | n  2080 win  31% gross   0.05 net  -0.18 t  -1.0 PF 0.88 R  -0.27 stop 1.6%
+   opposite       n   377 win  37% gross   0.35 net   0.11 t   0.5 PF 1.08 R  -0.10 stop 1.5% | n   362 win  27% gross  -0.32 net  -0.54 t  -2.9 PF 0.65 R  -0.37 stop 1.6%
+   random control  net  -0.24 | net  -0.50
+-- 1 Sweep + reclaim SELL
+   sector-aligned n   200 win  32% gross  -0.34 net  -0.50 t  -1.9 PF 0.71 R  -0.19 stop 1.9% | n   160 win  45% gross   1.10 net   0.94 t   1.2 PF 1.80 R   0.18 stop 1.6%
+   all sectors    n  2262 win  33% gross  -0.17 net  -0.33 t  -3.1 PF 0.79 R  -0.14 stop 1.7% | n  1850 win  37% gross   0.18 net   0.02 t   0.2 PF 1.02 R  -0.06 stop 1.6%
+   opposite       n   422 win  33% gross  -0.15 net  -0.31 t  -1.8 PF 0.79 R  -0.14 stop 1.7% | n   357 win  33% gross  -0.18 net  -0.34 t  -1.7 PF 0.76 R  -0.19 stop 1.5%
+   random control  net  -0.40 | net   0.40
+-- 2 BOS + order block BUY
+   sector-aligned n   511 win  36% gross   0.20 net  -0.06 t  -0.2 PF 0.97 R  -0.02 stop 2.1% | n   297 win  33% gross  -0.11 net  -0.35 t  -1.4 PF 0.81 R  -0.12 stop 2.0%
+   all sectors    n  1992 win  38% gross   0.35 net   0.10 t   0.7 PF 1.06 R   0.02 stop 2.1% | n  1204 win  32% gross  -0.10 net  -0.35 t  -2.3 PF 0.80 R  -0.18 stop 2.0%
+   opposite       n   106 win  42% gross   0.66 net   0.42 t   1.4 PF 1.32 R   0.11 stop 1.9% | n    76 win  18% gross  -0.89 net  -1.15 t  -3.0 PF 0.44 R  -0.63 stop 1.9%
+   random control  net  -0.36 | net  -0.74
+-- 2 BOS + order block SELL
+   sector-aligned n   240 win  32% gross  -0.18 net  -0.34 t  -1.3 PF 0.81 R  -0.16 stop 2.1% | n   312 win  32% gross  -0.11 net  -0.27 t  -1.1 PF 0.85 R  -0.14 stop 2.2%
+   all sectors    n  1118 win  32% gross  -0.21 net  -0.37 t  -2.0 PF 0.80 R  -0.14 stop 2.2% | n  1445 win  33% gross  -0.19 net  -0.35 t  -2.1 PF 0.81 R  -0.14 stop 2.2%
+   opposite       n    77 win  35% gross   0.28 net   0.12 t   0.2 PF 1.07 R  -0.05 stop 2.1% | n    88 win  40% gross   0.20 net   0.04 t   0.1 PF 1.03 R   0.06 stop 2.0%
+   random control  net  -0.66 | net  -0.84
+-- 3 BOS + FVG BUY
+   sector-aligned n   393 win  41% gross   0.59 net   0.27 t   0.8 PF 1.12 R   0.05 stop 3.2% | n   209 win  33% gross  -0.11 net  -0.45 t  -1.2 PF 0.80 R  -0.18 stop 3.0%
+   all sectors    n  1364 win  39% gross   0.41 net   0.10 t   0.4 PF 1.05 R   0.03 stop 3.1% | n   816 win  32% gross  -0.28 net  -0.60 t  -2.9 PF 0.75 R  -0.19 stop 3.0%
+   opposite       n    72 win  43% gross   0.76 net   0.43 t   0.8 PF 1.22 R   0.14 stop 3.0% | n    48 win  21% gross  -1.28 net  -1.59 t  -2.4 PF 0.42 R  -0.63 stop 3.1%
+   random control  net  -0.58 | net  -1.13
+-- 3 BOS + FVG SELL
+   sector-aligned n   178 win  30% gross  -0.64 net  -0.80 t  -2.4 PF 0.67 R  -0.24 stop 2.9% | n   243 win  31% gross  -0.78 net  -0.94 t  -2.2 PF 0.65 R  -0.22 stop 3.3%
+   all sectors    n   800 win  33% gross  -0.30 net  -0.46 t  -1.9 PF 0.80 R  -0.13 stop 2.9% | n  1066 win  31% gross  -0.66 net  -0.82 t  -2.8 PF 0.68 R  -0.20 stop 3.1%
+   opposite       n    46 win  28% gross  -0.37 net  -0.53 t  -0.9 PF 0.75 R  -0.29 stop 3.0% | n    57 win  32% gross  -0.41 net  -0.57 t  -0.9 PF 0.76 R  -0.19 stop 3.1%
+   random control  net  -1.05 | net  -0.93
+-- 4 CHoCH + FVG BUY
+   sector-aligned n   178 win  36% gross   0.28 net  -0.05 t  -0.1 PF 0.98 R  -0.10 stop 3.3% | n   176 win  34% gross   0.22 net  -0.12 t  -0.2 PF 0.96 R  -0.02 stop 3.5%
+   all sectors    n   621 win  37% gross   0.37 net   0.05 t   0.2 PF 1.02 R  -0.03 stop 3.2% | n   652 win  35% gross   0.20 net  -0.14 t  -0.4 PF 0.94 R  -0.06 stop 3.5%
+   opposite       n    31 win  42% gross   1.61 net   1.24 t   1.1 PF 1.67 R   0.10 stop 3.4% | n    27 win  41% gross   0.69 net   0.36 t   0.4 PF 1.21 R  -0.00 stop 2.5%
+   random control  net  -0.82 | net  -0.62
+-- 4 CHoCH + FVG SELL
+   sector-aligned n   178 win  33% gross  -0.19 net  -0.35 t  -0.8 PF 0.85 R  -0.15 stop 3.1% | n   145 win  31% gross  -0.55 net  -0.71 t  -1.3 PF 0.72 R  -0.21 stop 3.2%
+   all sectors    n   752 win  31% gross  -0.72 net  -0.88 t  -3.9 PF 0.66 R  -0.23 stop 3.1% | n   654 win  33% gross  -0.37 net  -0.53 t  -1.5 PF 0.78 R  -0.14 stop 3.2%
+   opposite       n    62 win  31% gross  -0.86 net  -1.02 t  -1.7 PF 0.60 R  -0.20 stop 2.8% | n    26 win  31% gross  -0.41 net  -0.57 t  -0.8 PF 0.72 R  -0.29 stop 2.7%
+   random control  net  -1.12 | net  -0.54
+-- 5 Full: sweep+break+FVG BUY
+   sector-aligned n    93 win  42% gross   0.52 net   0.09 t   0.1 PF 1.03 R   0.01 stop 4.6% | n    78 win  42% gross   1.04 net   0.62 t   0.7 PF 1.24 R   0.11 stop 4.3%
+   all sectors    n   314 win  41% gross   0.70 net   0.29 t   0.6 PF 1.11 R   0.04 stop 4.3% | n   316 win  37% gross   0.32 net  -0.10 t  -0.2 PF 0.96 R  -0.09 stop 4.4%
+   opposite       n    14                                                           | n    16                                                          
+   random control  net  -0.54 | net  -0.88
+-- 5 Full: sweep+break+FVG SELL
+   sector-aligned n    76 win  42% gross  -0.31 net  -0.47 t  -0.6 PF 0.83 R  -0.06 stop 4.4% | n    83 win  39% gross  -0.79 net  -0.95 t  -1.3 PF 0.70 R  -0.09 stop 4.2%
+   all sectors    n   352 win  34% gross  -0.96 net  -1.12 t  -2.6 PF 0.64 R  -0.20 stop 4.5% | n   311 win  41% gross  -0.20 net  -0.36 t  -0.7 PF 0.87 R   0.02 stop 4.4%
+   opposite       n    25 win  20% gross  -2.74 net  -2.90 t  -2.6 PF 0.34 R  -0.60 stop 4.8% | n    13                                                          
+   random control  net  -1.35 | net  -1.24
+ALL SETUPS BUY  aligned  n  1407 win  38% gross   0.36 net   0.07 t   0.3 PF 1.04 R  -0.02 stop 2.6% | n   919 win  34% gross   0.10 net  -0.20 t  -0.7 PF 0.91 R  -0.11 stop 2.6%
+ALL SETUPS SELL aligned  n   872 win  33% gross  -0.33 net  -0.49 t  -2.2 PF 0.77 R  -0.17 stop 2.6% | n   943 win  34% gross  -0.20 net  -0.36 t  -1.3 PF 0.83 R  -0.12 stop 2.6%
+exit mix aligned {'stop': 0.62, 'target': 0.29, 'time': 0.09} days 5.2
+
+hourly stocks 207 stock-days 162003 full 7-bar days 0.981
+range differs >1% from daily, by year {'2023': 0.0086, '2024': 0.006, '2025': 0.0002, '2026': 0.0017}
+worst symbols {'ITC': 0.41, 'NAM-INDIA': 0.01, 'FORCEMOT': 0.0, 'GVT&D': 0.0, 'BAJAJHLDNG': 0.0, 'CGPOWER': 0.0, '360ONE': 0.0, 'PNBHOUSING': 0.0}
+kept symbols (<2% bad days) 206
+hourly from 2023-12-11
+
+##### HOURLY: 82245 trades, all setups
+-- 1 Sweep + reclaim BUY
+   sector-aligned n   569 win  35% gross   0.00 net  -0.18 t  -1.1 PF 0.80 R  -0.20 stop 0.8% | n   913 win  31% gross  -0.04 net  -0.22 t  -2.5 PF 0.72 R  -0.43 stop 0.7%
+   all sectors    n  4838 win  34% gross   0.04 net  -0.14 t  -1.4 PF 0.84 R  -0.27 stop 0.8% | n  8392 win  32% gross  -0.01 net  -0.19 t  -3.7 PF 0.75 R  -0.35 stop 0.7%
+   opposite       n   634 win  34% gross   0.10 net  -0.08 t  -0.6 PF 0.90 R  -0.27 stop 0.8% | n  1128 win  31% gross  -0.04 net  -0.22 t  -3.0 PF 0.70 R  -0.34 stop 0.7%
+   random control  net  -0.21 | net  -0.19
+-- 1 Sweep + reclaim SELL
+   sector-aligned n   463 win  32% gross  -0.07 net  -0.23 t  -2.2 PF 0.76 R  -0.26 stop 1.0% | n   868 win  34% gross   0.05 net  -0.11 t  -1.4 PF 0.87 R  -0.23 stop 0.9%
+   all sectors    n  4756 win  34% gross  -0.03 net  -0.19 t  -3.0 PF 0.80 R  -0.23 stop 1.0% | n  8187 win  35% gross   0.04 net  -0.12 t  -2.1 PF 0.85 R  -0.20 stop 0.9%
+   opposite       n   775 win  34% gross   0.02 net  -0.14 t  -1.2 PF 0.85 R  -0.20 stop 1.1% | n  1093 win  32% gross  -0.07 net  -0.23 t  -2.6 PF 0.73 R  -0.29 stop 0.9%
+   random control  net  -0.27 | net  -0.06
+-- 2 BOS + order block BUY
+   sector-aligned n   628 win  33% gross   0.07 net  -0.10 t  -1.4 PF 0.85 R  -0.24 stop 0.7% | n  1013 win  31% gross  -0.00 net  -0.18 t  -3.3 PF 0.73 R  -0.35 stop 0.6%
+   all sectors    n  3727 win  35% gross   0.08 net  -0.09 t  -2.3 PF 0.86 R  -0.18 stop 0.7% | n  6229 win  32% gross  -0.01 net  -0.18 t  -6.1 PF 0.71 R  -0.31 stop 0.6%
+   opposite       n   327 win  34% gross   0.04 net  -0.13 t  -1.9 PF 0.79 R  -0.23 stop 0.6% | n   552 win  31% gross  -0.07 net  -0.24 t  -4.6 PF 0.62 R  -0.35 stop 0.6%
+   random control  net  -0.32 | net  -0.39
+-- 2 BOS + order block SELL
+   sector-aligned n   372 win  28% gross  -0.19 net  -0.35 t  -3.4 PF 0.59 R  -0.37 stop 0.8% | n   843 win  33% gross  -0.03 net  -0.19 t  -3.2 PF 0.74 R  -0.26 stop 0.7%
+   all sectors    n  2576 win  33% gross  -0.03 net  -0.19 t  -2.9 PF 0.76 R  -0.21 stop 0.8% | n  5454 win  34% gross   0.02 net  -0.14 t  -4.4 PF 0.79 R  -0.21 stop 0.7%
+   opposite       n   279 win  32% gross   0.01 net  -0.15 t  -1.3 PF 0.80 R  -0.25 stop 0.7% | n   446 win  32% gross  -0.04 net  -0.20 t  -2.6 PF 0.72 R  -0.22 stop 0.7%
+   random control  net  -0.38 | net  -0.23
+-- 3 BOS + FVG BUY
+   sector-aligned n   568 win  35% gross  -0.02 net  -0.20 t  -2.3 PF 0.79 R  -0.18 stop 1.0% | n   964 win  34% gross   0.03 net  -0.16 t  -2.1 PF 0.82 R  -0.19 stop 1.0%
+   all sectors    n  3396 win  36% gross   0.10 net  -0.08 t  -1.2 PF 0.91 R  -0.12 stop 1.1% | n  5887 win  35% gross   0.06 net  -0.12 t  -1.7 PF 0.86 R  -0.18 stop 1.0%
+   opposite       n   292 win  35% gross  -0.00 net  -0.19 t  -1.5 PF 0.80 R  -0.22 stop 1.0% | n   556 win  36% gross   0.14 net  -0.05 t  -0.5 PF 0.94 R  -0.14 stop 1.0%
+   random control  net  -0.45 | net  -0.43
+-- 3 BOS + FVG SELL
+   sector-aligned n   412 win  33% gross  -0.13 net  -0.29 t  -1.8 PF 0.73 R  -0.21 stop 1.1% | n   924 win  34% gross  -0.07 net  -0.23 t  -2.6 PF 0.76 R  -0.19 stop 1.1%
+   all sectors    n  2815 win  34% gross  -0.06 net  -0.22 t  -2.5 PF 0.78 R  -0.16 stop 1.1% | n  5866 win  35% gross   0.01 net  -0.15 t  -2.4 PF 0.83 R  -0.14 stop 1.0%
+   opposite       n   304 win  33% gross  -0.14 net  -0.30 t  -2.6 PF 0.71 R  -0.18 stop 1.1% | n   493 win  37% gross   0.10 net  -0.06 t  -0.6 PF 0.93 R  -0.10 stop 1.0%
+   random control  net  -0.50 | net  -0.41
+-- 4 CHoCH + FVG BUY
+   sector-aligned n   228 win  38% gross   0.11 net  -0.08 t  -0.5 PF 0.92 R  -0.07 stop 1.2% | n   413 win  33% gross   0.08 net  -0.11 t  -0.9 PF 0.87 R  -0.23 stop 1.1%
+   all sectors    n  2021 win  34% gross   0.00 net  -0.19 t  -1.6 PF 0.82 R  -0.18 stop 1.1% | n  4290 win  32% gross  -0.01 net  -0.20 t  -2.2 PF 0.79 R  -0.25 stop 1.0%
+   opposite       n   241 win  32% gross  -0.07 net  -0.26 t  -1.7 PF 0.74 R  -0.28 stop 1.1% | n   495 win  36% gross   0.08 net  -0.11 t  -0.9 PF 0.87 R  -0.15 stop 1.0%
+   random control  net  -0.48 | net  -0.28
+-- 4 CHoCH + FVG SELL
+   sector-aligned n   213 win  37% gross   0.11 net  -0.05 t  -0.4 PF 0.94 R  -0.06 stop 1.0% | n   420 win  38% gross   0.08 net  -0.08 t  -0.9 PF 0.90 R  -0.06 stop 1.0%
+   all sectors    n  2216 win  34% gross  -0.08 net  -0.24 t  -2.2 PF 0.77 R  -0.17 stop 1.1% | n  4043 win  35% gross  -0.02 net  -0.18 t  -2.8 PF 0.81 R  -0.15 stop 1.0%
+   opposite       n   310 win  38% gross  -0.03 net  -0.19 t  -1.3 PF 0.82 R  -0.10 stop 1.2% | n   481 win  35% gross   0.00 net  -0.16 t  -1.5 PF 0.83 R  -0.17 stop 1.0%
+   random control  net  -0.31 | net  -0.27
+-- 5 Full: sweep+break+FVG BUY
+   sector-aligned n   163 win  34% gross  -0.12 net  -0.34 t  -1.2 PF 0.77 R  -0.28 stop 2.2% | n   274 win  36% gross  -0.09 net  -0.31 t  -1.7 PF 0.76 R  -0.18 stop 1.7%
+   all sectors    n  1252 win  36% gross   0.02 net  -0.20 t  -1.1 PF 0.86 R  -0.17 stop 2.0% | n  2253 win  36% gross  -0.08 net  -0.30 t  -2.3 PF 0.77 R  -0.18 stop 1.8%
+   opposite       n   128 win  28% gross  -0.56 net  -0.77 t  -3.0 PF 0.51 R  -0.37 stop 1.8% | n   271 win  35% gross  -0.15 net  -0.36 t  -1.8 PF 0.73 R  -0.20 stop 1.7%
+   random control  net  -0.33 | net  -0.29
+-- 5 Full: sweep+break+FVG SELL
+   sector-aligned n   154 win  41% gross   0.14 net  -0.02 t  -0.1 PF 0.99 R   0.01 stop 2.2% | n   321 win  41% gross   0.23 net   0.07 t   0.4 PF 1.06 R   0.00 stop 1.9%
+   all sectors    n  1427 win  38% gross  -0.10 net  -0.26 t  -1.7 PF 0.82 R  -0.09 stop 2.1% | n  2620 win  41% gross   0.10 net  -0.06 t  -0.6 PF 0.95 R  -0.02 stop 1.8%
+   opposite       n   196 win  41% gross   0.26 net   0.10 t   0.4 PF 1.08 R   0.02 stop 2.0% | n   300 win  39% gross   0.04 net  -0.12 t  -0.6 PF 0.89 R  -0.14 stop 1.8%
+   random control  net  -0.39 | net  -0.14
+ALL SETUPS BUY  aligned  n  2156 win  35% gross   0.02 net  -0.16 t  -1.9 PF 0.82 R  -0.20 stop 0.9% | n  3577 win  33% gross  -0.00 net  -0.19 t  -3.6 PF 0.77 R  -0.30 stop 0.8%
+ALL SETUPS SELL aligned  n  1614 win  33% gross  -0.07 net  -0.23 t  -2.5 PF 0.77 R  -0.22 stop 1.1% | n  3376 win  35% gross   0.02 net  -0.14 t  -2.3 PF 0.84 R  -0.18 stop 0.9%
+exit mix aligned {'stop': 0.64, 'target': 0.3, 'time': 0.06} days 1.0

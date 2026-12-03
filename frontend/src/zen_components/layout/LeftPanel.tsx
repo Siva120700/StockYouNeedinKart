@@ -1,5 +1,6 @@
 import {
   Box,
+  Collapse,
   Divider,
   List,
   ListItemButton,
@@ -12,6 +13,9 @@ import {
 import {
   ChartLine,
   ChartPieSlice,
+  CaretDown,
+  CaretRight,
+  Flask,
   Drop,
   Lightning,
   ListChecks,
@@ -23,7 +27,8 @@ import {
   SquaresFour,
   TrendUp,
 } from "@phosphor-icons/react";
-import { NavLink } from "react-router-dom";
+import { useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import { DEFAULT_ICON_SIZE } from "../../constants";
 
 const navItems = [
@@ -46,7 +51,15 @@ const navItems = [
   { to: "/index-options", label: "Index Options", icon: ChartLine },
   { to: "/accuracy", label: "Accuracy", icon: Notebook },
   { to: "/backtest", label: "Backtest", icon: Notebook },
+  { to: "/paper", label: "Paper Trading", icon: Notebook },
   { to: "/positions", label: "Positions", icon: ListChecks },
+];
+
+/** Live paper-wallet tests of the strategies built with Claude, one page each. */
+const claudeTest = [
+  { to: "/claude-test/fresh-cross", label: "Fresh 2-day Cross", icon: TrendUp },
+  { to: "/claude-test/smc", label: "SMC (2% stop)", icon: ChartLine },
+  { to: "/claude-test/hourly-cross", label: "Cross (15-min close)", icon: Pulse },
 ];
 
 type LeftPanelProps = {
@@ -61,6 +74,25 @@ export default function LeftPanel({
   handleLeftDrawerDock,
   handleMobileLeftDrawerClose,
 }: LeftPanelProps) {
+  const inTest = useLocation().pathname.startsWith("/claude-test");
+  const [open, setOpen] = useState(true);
+  const link = (item: { to: string; label: string; icon: typeof Pulse }, indent = false) => {
+    const Icon = item.icon;
+    return (
+      <ListItemButton
+        key={item.to}
+        component={NavLink}
+        to={item.to}
+        onClick={isMobile ? handleMobileLeftDrawerClose : undefined}
+        sx={{ borderRadius: 1, mb: 0.5, pl: indent ? 4 : undefined, "&.active": { bgcolor: "action.selected" } }}
+      >
+        <ListItemIcon sx={{ minWidth: 36 }}>
+          <Icon size={DEFAULT_ICON_SIZE} />
+        </ListItemIcon>
+        <ListItemText primary={item.label} />
+      </ListItemButton>
+    );
+  };
   return (
     <Stack height="100%" sx={{ bgcolor: "background.paper" }}>
       <Stack
@@ -81,7 +113,17 @@ export default function LeftPanel({
         </IconButton>
       </Stack>
       <Divider />
-      <List sx={{ flex: 1, px: 1 }}>
+      <List sx={{ flex: 1, px: 1, overflow: "auto" }}>
+        <ListItemButton onClick={() => setOpen(!open)} sx={{ borderRadius: 1, mb: 0.5, bgcolor: inTest && !open ? "action.selected" : undefined }}>
+          <ListItemIcon sx={{ minWidth: 36 }}>
+            <Flask size={DEFAULT_ICON_SIZE} />
+          </ListItemIcon>
+          <ListItemText primary="Claude Test" />
+          {open ? <CaretDown size={16} /> : <CaretRight size={16} />}
+        </ListItemButton>
+        <Collapse in={open} timeout="auto" unmountOnExit>
+          {claudeTest.map((item) => link(item, true))}
+        </Collapse>
         {navItems.map((item) => {
           const Icon = item.icon;
           return (

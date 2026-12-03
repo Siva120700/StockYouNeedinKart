@@ -96,7 +96,7 @@ export default function BreakoutPage() {
       createSectorRsColumn<BreakoutConfirmation>((r) => r.sectorRs),
       createHistoricalHitRateColumn<BreakoutConfirmation>(hitRates, (r) => r.instrumentId),
       columnFactories.createStatusColumn<BreakoutConfirmation>(
-        { buy: { label: "BUY", color: "#2e7d32" }, sell: { label: "SELL", color: "#c62828" } },
+        { buy: { label: "BUY", color: "#1f9d55" }, sell: { label: "SELL", color: "#e5484d" } },
         { field: "side", headerName: "Side", width: 90, getValue: (r) => r.side },
       ),
       columnFactories.createTextColumn<BreakoutConfirmation>({

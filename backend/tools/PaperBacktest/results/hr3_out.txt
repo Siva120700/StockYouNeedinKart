@@ -1,0 +1,236 @@
+207 stocks 2021-06-16 2026-11-27 jumps>25%: 0
+daily stocks 207 unmapped []
+stocks 206 sectors 14 usable stock-days 150993 share 0.979
+fresh hourly-close crosses 1 16160
+fresh hourly-close crosses -1 16831
+sector indices with data ['NIFTYAUTO', 'NIFTYENERGY', 'NIFTYFMCG', 'NIFTYINFRA', 'NIFTYIT', 'NIFTYMETAL', 'NIFTYPHARMA', 'NIFTYPSUBANK', 'NIFTYREALTY'] without ['NIFTYBANK', 'NIFTYCONSUMER', 'NIFTYFINSERVICE', 'NIFTYHEALTHCARE', 'NIFTYPVTBANK']
+
+=== BUY same-day 1%
+all                n  2559 win  39% gross  0.036 net -0.124 CI [-0.18,-0.07] PF 0.77 worst -2% | years -0.10(1079) -0.15(782) -0.14(698) | random -0.140
+all +flow          n   666 win  37% gross  0.042 net -0.118 CI [-0.22,-0.02] PF 0.80 worst -1% | years -0.07(292) -0.19(193) -0.11(181) | random -0.140
+live flow          n  2153 win  39% gross  0.046 net -0.114 CI [-0.18,-0.05] PF 0.78 worst -2% | years -0.09(931) -0.13(646) -0.13(576)
+live flow +flow    n   556 win  38% gross  0.053 net -0.107 CI [-0.22,-0.01] PF 0.82 worst -1% | years -0.06(253) -0.22(157) -0.07(146)
+live return        n  2122 win  39% gross  0.054 net -0.106 CI [-0.17,-0.04] PF 0.80 worst -2% | years -0.10(918) -0.11(633) -0.11(571)
+live return +flow  n   521 win  38% gross  0.062 net -0.098 CI [-0.21,+0.02] PF 0.83 worst -1% | years -0.05(242) -0.22(141) -0.07(138)
+index trend        n  1039 win  36% gross -0.013 net -0.173 CI [-0.24,-0.11] PF 0.68 worst -1% | years -0.19(465) -0.20(313) -0.11(261)
+index trend +flow  n   279 win  34% gross -0.043 net -0.203 CI [-0.33,-0.06] PF 0.65 worst -1% | years -0.22(128) -0.29(76) -0.08(75)
+all three          n   842 win  38% gross  0.021 net -0.139 CI [-0.22,-0.06] PF 0.74 worst -1% | years -0.16(392) -0.14(251) -0.09(199) | random -0.141
+all three +flow    n   223 win  37% gross  0.015 net -0.145 CI [-0.30,+0.03] PF 0.75 worst -1% | years -0.20(108) -0.21(59) +0.03(56) | random -0.171
+against            n   295 win  38% gross  0.029 net -0.131 CI [-0.28,+0.03] PF 0.76 worst -1% | years +0.01(106) -0.19(98) -0.24(91)
+against +flow      n    86 win  38% gross  0.081 net -0.079 CI [-0.33,+0.18] PF 0.85 worst -1% | years -0.03(27) +0.08(31) -0.30(28)
+
+=== BUY same-day 2%
+all                n   342 win  39% gross  0.033 net -0.127 CI [-0.31,+0.06] PF 0.80 worst -2% | years -0.00(184) -0.44(94) -0.03(64) | random -0.091
+all +flow          n    90 win  42% gross  0.222 net  0.062 CI [-0.40,+0.55] PF 1.08 worst -2% | years +0.35(55) -0.88(22) +0.44(13) | random -0.112
+live flow          n   284 win  41% gross  0.082 net -0.078 CI [-0.28,+0.11] PF 0.87 worst -2% | years +0.01(160) -0.35(70) +0.01(54)
+live flow +flow    n    74 win  42% gross  0.214 net  0.054 CI [-0.44,+0.53] PF 1.07 worst -2% | years +0.29(47) -0.81(16) +0.31(11)
+live return        n   277 win  43% gross  0.091 net -0.069 CI [-0.28,+0.15] PF 0.89 worst -2% | years -0.02(162) -0.33(65) +0.10(50)
+live return +flow  n    68 win  46% gross  0.245 net  0.085 CI [-0.48,+0.59] PF 1.12 worst -2% | years +0.28(46) -1.02(13) +0.65(9)
+index trend        n   154 win  38% gross -0.069 net -0.229 CI [-0.44,-0.03] PF 0.64 worst -2% | years -0.26(87) -0.47(38) +0.16(29)
+index trend +flow  n    37 win  51% gross  0.102 net -0.058 CI [-0.57,+0.40] PF 0.91 worst -2% | years -0.17(28) -0.89(3) +0.87(6)
+all three          n   129 win  41% gross  0.033 net -0.127 CI [-0.35,+0.12] PF 0.79 worst -2% | years -0.21(77) -0.21(27) +0.23(25) | random -0.193
+all three +flow    n    31 win  52% gross  0.178 net  0.018 CI [-0.53,+0.57] PF 1.03 worst -2% | years -0.20(24) -0.26(2) +1.17(5) | random 0.071
+against            n    45 win  24% gross -0.189 net -0.349 CI [-0.81,+0.11] PF 0.57 worst -2% | years +0.02(18) -0.76(18) -0.27(9)
+against +flow      n    11
+
+=== BUY 5-day 1%
+all                n  2545 win  36% gross  0.133 net -0.043 CI [-0.14,+0.05] PF 0.94 worst -9% | years +0.08(1071) -0.10(778) -0.18(696) | random -0.088
+all +flow          n   664 win  36% gross  0.145 net -0.028 CI [-0.18,+0.11] PF 0.96 worst -9% | years +0.12(290) -0.17(193) -0.12(181) | random -0.084
+live flow          n  2143 win  37% gross  0.150 net -0.026 CI [-0.13,+0.08] PF 0.97 worst -9% | years +0.11(925) -0.07(644) -0.19(574)
+live flow +flow    n   554 win  38% gross  0.184 net  0.012 CI [-0.15,+0.15] PF 1.02 worst -9% | years +0.17(251) -0.20(157) -0.04(146)
+live return        n  2111 win  37% gross  0.157 net -0.020 CI [-0.13,+0.09] PF 0.97 worst -9% | years +0.10(913) -0.05(629) -0.18(569)
+live return +flow  n   520 win  38% gross  0.182 net  0.010 CI [-0.15,+0.17] PF 1.01 worst -9% | years +0.15(241) -0.18(141) -0.04(138)
+index trend        n  1032 win  35% gross  0.096 net -0.081 CI [-0.19,+0.03] PF 0.90 worst -4% | years -0.05(462) -0.13(310) -0.09(260)
+index trend +flow  n   278 win  37% gross  0.162 net -0.011 CI [-0.20,+0.18] PF 0.99 worst -3% | years +0.00(127) -0.20(76) +0.15(75)
+all three          n   838 win  37% gross  0.159 net -0.018 CI [-0.15,+0.12] PF 0.98 worst -4% | years +0.02(390) -0.07(250) -0.03(198) | random -0.052
+all three +flow    n   222 win  41% gross  0.263 net  0.090 CI [-0.12,+0.32] PF 1.13 worst -3% | years +0.08(107) -0.05(59) +0.25(56) | random -0.162
+against            n   295 win  34% gross  0.105 net -0.070 CI [-0.34,+0.21] PF 0.91 worst -3% | years +0.06(106) -0.24(98) -0.04(91)
+against +flow      n    86 win  35% gross  0.076 net -0.098 CI [-0.47,+0.28] PF 0.88 worst -3% | years +0.15(27) -0.00(31) -0.44(28)
+
+=== BUY 5-day 2%
+all                n   339 win  44% gross  0.584 net  0.391 CI [-0.08,+0.80] PF 1.34 worst -9% | years +0.90(182) -0.55(93) +0.30(64) | random 0.116
+all +flow          n    89 win  45% gross  0.646 net  0.458 CI [-0.22,+1.21] PF 1.39 worst -4% | years +0.82(55) -0.78(21) +0.94(13) | random 0.247
+live flow          n   281 win  44% gross  0.616 net  0.421 CI [-0.11,+0.90] PF 1.37 worst -9% | years +1.00(158) -0.63(69) +0.07(54)
+live flow +flow    n    73 win  45% gross  0.676 net  0.487 CI [-0.33,+1.31] PF 1.41 worst -4% | years +0.95(47) -1.02(15) +0.57(11)
+live return        n   274 win  45% gross  0.650 net  0.455 CI [-0.07,+0.96] PF 1.41 worst -9% | years +0.91(160) -0.42(64) +0.13(50)
+live return +flow  n    67 win  45% gross  0.619 net  0.430 CI [-0.43,+1.32] PF 1.36 worst -4% | years +0.72(46) -0.72(12) +0.49(9)
+index trend        n   154 win  45% gross  0.543 net  0.346 CI [-0.23,+0.85] PF 1.30 worst -9% | years +0.69(87) -0.30(38) +0.15(29)
+index trend +flow  n    37 win  46% gross  0.335 net  0.142 CI [-0.78,+1.08] PF 1.12 worst -3% | years +0.11(28) -0.44(3) +0.59(6)
+all three          n   129 win  48% gross  0.678 net  0.481 CI [-0.15,+1.02] PF 1.43 worst -9% | years +0.85(77) -0.19(27) +0.06(25) | random 0.309
+all three +flow    n    31 win  48% gross  0.432 net  0.239 CI [-0.73,+1.32] PF 1.21 worst -3% | years +0.25(24) +0.42(2) +0.12(5) | random 0.395
+against            n    45 win  44% gross  0.629 net  0.443 CI [-0.37,+1.31] PF 1.42 worst -4% | years +0.81(18) -0.62(18) +1.84(9)
+against +flow      n    11
+
+=== SELL same-day 1%
+all                n  2020 win  40% gross  0.004 net -0.156 CI [-0.24,-0.07] PF 0.71 worst -2% | years -0.07(655) -0.22(685) -0.18(680) | random -0.144
+all +flow          n   273 win  41% gross  0.066 net -0.094 CI [-0.25,+0.06] PF 0.83 worst -1% | years +0.04(91) -0.21(84) -0.12(98) | random -0.120
+live flow          n  1396 win  39% gross  0.000 net -0.160 CI [-0.27,-0.05] PF 0.71 worst -2% | years -0.03(405) -0.26(481) -0.17(510)
+live flow +flow    n   190 win  42% gross  0.108 net -0.052 CI [-0.22,+0.14] PF 0.91 worst -1% | years +0.03(62) -0.19(54) -0.02(74)
+live return        n  1629 win  39% gross -0.006 net -0.166 CI [-0.27,-0.08] PF 0.70 worst -2% | years -0.05(489) -0.24(574) -0.19(566)
+live return +flow  n   210 win  40% gross  0.030 net -0.130 CI [-0.29,+0.04] PF 0.77 worst -1% | years +0.04(72) -0.29(64) -0.16(74)
+index trend        n   796 win  37% gross -0.032 net -0.192 CI [-0.31,-0.07] PF 0.66 worst -1% | years -0.16(208) -0.28(287) -0.13(301)
+index trend +flow  n   118 win  36% gross  0.022 net -0.138 CI [-0.34,+0.10] PF 0.76 worst -1% | years -0.17(27) -0.31(39) +0.01(52)
+all three          n   589 win  37% gross -0.029 net -0.189 CI [-0.33,-0.04] PF 0.67 worst -1% | years -0.12(149) -0.29(214) -0.13(226) | random -0.180
+all three +flow    n    82 win  39% gross  0.090 net -0.070 CI [-0.33,+0.22] PF 0.87 worst -1% | years -0.17(20) -0.13(25) +0.03(37) | random -0.140
+against            n   357 win  41% gross  0.000 net -0.160 CI [-0.27,-0.03] PF 0.69 worst -1% | years -0.10(159) -0.20(105) -0.22(93)
+against +flow      n    52 win  40% gross  0.008 net -0.152 CI [-0.47,+0.25] PF 0.74 worst -1% | years +0.02(18) -0.08(18) -0.42(16)
+
+=== SELL same-day 2%
+all                n   201 win  39% gross -0.138 net -0.298 CI [-0.52,-0.05] PF 0.59 worst -2% | years -0.11(74) -0.41(75) -0.40(52) | random -0.234
+all +flow          n    38 win  39% gross  0.111 net -0.049 CI [-0.58,+0.49] PF 0.93 worst -2% | years -0.13(14) +0.13(14) -0.20(10) | random -0.257
+live flow          n   149 win  37% gross -0.234 net -0.394 CI [-0.66,-0.09] PF 0.51 worst -2% | years -0.19(54) -0.61(53) -0.38(42)
+live flow +flow    n    25 win  36% gross -0.147 net -0.307 CI [-0.98,+0.31] PF 0.65 worst -2% | years -0.47(10) -0.32(6) -0.12(9)
+live return        n   162 win  39% gross -0.230 net -0.390 CI [-0.64,-0.11] PF 0.50 worst -2% | years -0.11(62) -0.57(61) -0.55(39)
+live return +flow  n    26 win  35% gross -0.282 net -0.442 CI [-0.94,+0.12] PF 0.48 worst -2% | years -0.39(12) -0.11(9) -1.15(5)
+index trend        n    91 win  31% gross -0.290 net -0.450 CI [-0.77,-0.06] PF 0.49 worst -2% | years -0.29(30) -0.62(36) -0.40(25)
+index trend +flow  n    19 win  32% gross  0.205 net  0.045 CI [-0.58,+0.69] PF 1.07 worst -2% | years +0.13(6) -0.30(6) +0.26(7)
+all three          n    70 win  27% gross -0.522 net -0.682 CI [-1.00,-0.26] PF 0.32 worst -2% | years -0.36(27) -0.97(25) -0.76(18) | random -0.359
+all three +flow    n    13
+against            n    32 win  38% gross  0.004 net -0.156 CI [-0.57,+0.38] PF 0.73 worst -2% | years -0.07(11) -0.03(13) -0.47(8)
+against +flow      n     8
+
+=== SELL 5-day 1%
+all                n  2019 win  34% gross  0.027 net -0.133 CI [-0.24,-0.02] PF 0.83 worst -6% | years -0.12(654) -0.13(685) -0.16(680) | random -0.126
+all +flow          n   273 win  36% gross  0.153 net -0.007 CI [-0.21,+0.19] PF 0.99 worst -3% | years +0.17(91) -0.13(84) -0.06(98) | random -0.106
+live flow          n  1395 win  35% gross  0.041 net -0.119 CI [-0.24,+0.00] PF 0.85 worst -5% | years -0.10(404) -0.12(481) -0.13(510)
+live flow +flow    n   190 win  40% gross  0.267 net  0.107 CI [-0.15,+0.35] PF 1.15 worst -3% | years +0.28(62) -0.08(54) +0.10(74)
+live return        n  1628 win  35% gross  0.030 net -0.130 CI [-0.25,-0.01] PF 0.83 worst -5% | years -0.11(488) -0.12(574) -0.16(566)
+live return +flow  n   210 win  36% gross  0.156 net -0.004 CI [-0.25,+0.25] PF 0.99 worst -2% | years +0.24(72) -0.08(64) -0.18(74)
+index trend        n   796 win  32% gross -0.052 net -0.212 CI [-0.39,-0.04] PF 0.74 worst -4% | years -0.28(208) -0.18(287) -0.20(301)
+index trend +flow  n   118 win  34% gross  0.010 net -0.150 CI [-0.46,+0.17] PF 0.82 worst -3% | years -0.03(27) -0.32(39) -0.08(52)
+all three          n   589 win  34% gross -0.024 net -0.184 CI [-0.37,-0.01] PF 0.77 worst -4% | years -0.31(149) -0.14(214) -0.15(226) | random -0.218
+all three +flow    n    82 win  38% gross  0.150 net -0.010 CI [-0.37,+0.36] PF 0.99 worst -2% | years +0.07(20) -0.14(25) +0.03(37) | random -0.240
+against            n   357 win  31% gross -0.075 net -0.235 CI [-0.39,-0.07] PF 0.72 worst -6% | years -0.16(159) -0.32(105) -0.27(93)
+against +flow      n    52 win  25% gross -0.153 net -0.313 CI [-0.75,+0.21] PF 0.66 worst -3% | years -0.16(18) -0.40(18) -0.39(16)
+
+=== SELL 5-day 2%
+all                n   201 win  32% gross -0.255 net -0.415 CI [-0.81,-0.00] PF 0.71 worst -4% | years -0.71(74) -0.07(75) -0.48(52) | random -0.641
+all +flow          n    38 win  42% gross  0.419 net  0.259 CI [-0.70,+1.24] PF 1.20 worst -4% | years +0.51(14) +0.29(14) -0.13(10) | random -0.588
+live flow          n   149 win  32% gross -0.325 net -0.485 CI [-0.87,-0.09] PF 0.67 worst -4% | years -0.91(54) -0.04(53) -0.50(42)
+live flow +flow    n    25 win  40% gross  0.226 net  0.066 CI [-0.97,+0.95] PF 1.05 worst -4% | years -0.42(10) +0.83(6) +0.09(9)
+live return        n   162 win  31% gross -0.331 net -0.491 CI [-0.91,-0.03] PF 0.66 worst -4% | years -0.81(62) +0.03(61) -0.79(39)
+live return +flow  n    26 win  35% gross  0.011 net -0.149 CI [-1.21,+0.85] PF 0.89 worst -4% | years -0.18(12) +1.00(9) -2.14(5)
+index trend        n    91 win  27% gross -0.529 net -0.689 CI [-1.34,-0.04] PF 0.56 worst -4% | years -0.93(30) -0.22(36) -1.08(25)
+index trend +flow  n    19 win  37% gross -0.030 net -0.190 CI [-1.57,+1.07] PF 0.86 worst -4% | years -0.10(6) -0.42(6) -0.07(7)
+all three          n    70 win  23% gross -0.739 net -0.899 CI [-1.61,-0.26] PF 0.46 worst -4% | years -1.04(27) -0.22(25) -1.62(18) | random -0.745
+all three +flow    n    13
+against            n    32 win  28% gross -0.356 net -0.516 CI [-1.34,+0.46] PF 0.65 worst -3% | years -0.10(11) -0.87(13) -0.52(8)
+against +flow      n     8
+
+variants 96 positive in all three years (n>=50): 0
+
+SECTORS, 1% stop, hold 5 flow True
+BUY
+                   n   net    win  n1    h1    n2    h2
+sector                                                 
+NIFTYPVTBANK      24  0.65  62.50  14  0.89  10.0  0.32
+NIFTYHEALTHCARE    9  0.38  44.44   7  0.29   2.0  0.68
+NIFTYBANK          2  0.27  50.00   2  0.27   NaN   NaN
+NIFTYMETAL        31  0.24  41.94  19 -0.14  12.0  0.83
+NIFTYPHARMA       28  0.15  42.86  17 -0.38  11.0  0.98
+NIFTYENERGY       83  0.13  40.96  52  0.43  31.0 -0.38
+NIFTYAUTO         40  0.02  40.00  16 -0.28  24.0  0.22
+NIFTYINFRA       135  0.01  36.30  84  0.28  51.0 -0.44
+NIFTYREALTY       33 -0.04  33.33  21  0.08  12.0 -0.25
+NIFTYPSUBANK      21 -0.10  38.10  12 -0.48   9.0  0.41
+NIFTYFINSERVICE  147 -0.15  31.97  92 -0.15  55.0 -0.16
+NIFTYCONSUMER     70 -0.28  30.00  38 -0.18  32.0 -0.41
+NIFTYIT           27 -0.30  29.63  19 -0.12   8.0 -0.74
+NIFTYFMCG         14 -0.56  21.43   9 -0.22   5.0 -1.19
+   half1 vs half2 rank corr -0.16; sectors positive in half 1: 5 -> half 2 net -0.31 (others -0.03)
+SELL
+                  n   net    win  n1    h1    n2    h2
+sector                                                
+NIFTYPVTBANK      9  1.19  44.44   7  1.34   2.0  0.68
+NIFTYBANK         3  1.06  66.67   1  1.52   2.0  0.82
+NIFTYCONSUMER    36  0.35  44.44  21  0.39  15.0  0.30
+NIFTYPSUBANK      8  0.15  50.00   5 -0.14   3.0  0.62
+NIFTYHEALTHCARE   3  0.13  33.33   3  0.13   NaN   NaN
+NIFTYREALTY       8  0.06  37.50   4 -0.30   4.0  0.42
+NIFTYFMCG        17 -0.02  41.18  11 -0.14   6.0  0.20
+NIFTYINFRA       59 -0.03  35.59  30 -0.23  29.0  0.19
+NIFTYENERGY      27 -0.03  33.33  15  0.20  12.0 -0.33
+NIFTYMETAL       10 -0.05  40.00   6 -0.24   4.0  0.23
+NIFTYFINSERVICE  51 -0.10  31.37  31  0.25  20.0 -0.66
+NIFTYAUTO        16 -0.27  31.25   7 -0.76   9.0  0.12
+NIFTYIT          17 -0.63  23.53  12 -0.35   5.0 -1.30
+NIFTYPHARMA       9 -0.80  22.22   5 -1.17   4.0 -0.32
+   half1 vs half2 rank corr 0.48; sectors positive in half 1: 5 -> half 2 net -0.19 (others 0.07)
+
+SECTORS, 1% stop, hold 5 flow False
+BUY
+                   n   net    win   n1    h1   n2    h2
+sector                                                 
+NIFTYHEALTHCARE   35  0.25  45.71   28  0.47    7 -0.64
+NIFTYMETAL       125  0.12  42.40   79  0.07   46  0.19
+NIFTYINFRA       501  0.09  38.12  324  0.20  177 -0.11
+NIFTYENERGY      282  0.04  38.65  189  0.13   93 -0.15
+NIFTYAUTO        183  0.01  36.61   96 -0.06   87  0.08
+NIFTYPSUBANK      84 -0.03  39.29   58  0.04   26 -0.18
+NIFTYREALTY      130 -0.05  35.38   84  0.02   46 -0.20
+NIFTYFINSERVICE  501 -0.07  35.73  323  0.01  178 -0.21
+NIFTYPHARMA      102 -0.09  37.25   66 -0.09   36 -0.10
+NIFTYPVTBANK      88 -0.12  36.36   56 -0.07   32 -0.21
+NIFTYCONSUMER    289 -0.15  32.18  168 -0.14  121 -0.17
+NIFTYFMCG         86 -0.26  29.07   50 -0.16   36 -0.41
+NIFTYIT          125 -0.40  27.20   75 -0.32   50 -0.51
+NIFTYBANK         14 -0.53  21.43    6 -0.69    8 -0.42
+   half1 vs half2 rank corr 0.30; sectors positive in half 1: 7 -> half 2 net -0.14 (others -0.18)
+SELL
+                   n   net    win   n1    h1   n2    h2
+sector                                                 
+NIFTYBANK         16  0.25  43.75    6  0.00   10  0.40
+NIFTYREALTY       87  0.07  37.93   50  0.08   37  0.05
+NIFTYAUTO        130  0.05  40.77   61 -0.05   69  0.14
+NIFTYFMCG         88 -0.02  38.64   60  0.11   28 -0.29
+NIFTYFINSERVICE  436 -0.08  36.70  252 -0.09  184 -0.05
+NIFTYCONSUMER    235 -0.10  34.47  131 -0.01  104 -0.20
+NIFTYPVTBANK      51 -0.14  29.41   31  0.27   20 -0.79
+NIFTYENERGY      210 -0.19  32.38  127 -0.12   83 -0.30
+NIFTYINFRA       380 -0.21  32.11  216 -0.18  164 -0.24
+NIFTYMETAL        89 -0.21  34.83   52 -0.27   37 -0.13
+NIFTYPHARMA       89 -0.21  32.58   58 -0.29   31 -0.07
+NIFTYPSUBANK      57 -0.30  29.82   35 -0.46   22 -0.04
+NIFTYHEALTHCARE   29 -0.30  27.59   20 -0.34    9 -0.23
+NIFTYIT          122 -0.32  29.51   62 -0.47   60 -0.17
+   half1 vs half2 rank corr -0.09; sectors positive in half 1: 4 -> half 2 net -0.19 (others -0.14)
+
+SECTORS, 1% stop, hold 0 flow True
+BUY
+                   n   net    win  n1    h1    n2    h2
+sector                                                 
+NIFTYHEALTHCARE    9  0.56  66.67   7  0.51   2.0  0.76
+NIFTYBANK          2  0.50  50.00   2  0.50   NaN   NaN
+NIFTYPVTBANK      24  0.39  54.17  14  0.33  10.0  0.48
+NIFTYREALTY       33  0.09  42.42  21  0.15  12.0 -0.00
+NIFTYPHARMA       28 -0.02  42.86  17  0.06  11.0 -0.13
+NIFTYFINSERVICE  148 -0.07  37.84  93 -0.10  55.0 -0.02
+NIFTYAUTO         40 -0.09  42.50  16 -0.34  24.0  0.07
+NIFTYMETAL        31 -0.14  38.71  19 -0.36  12.0  0.23
+NIFTYINFRA       135 -0.14  35.56  84 -0.06  51.0 -0.28
+NIFTYENERGY       84 -0.16  36.90  53  0.01  31.0 -0.45
+NIFTYPSUBANK      21 -0.25  33.33  12 -0.54   9.0  0.14
+NIFTYIT           27 -0.30  29.63  19 -0.06   8.0 -0.86
+NIFTYCONSUMER     70 -0.32  31.43  38 -0.32  32.0 -0.33
+NIFTYFMCG         14 -0.74   7.14   9 -0.73   5.0 -0.77
+   half1 vs half2 rank corr 0.28; sectors positive in half 1: 5 -> half 2 net -0.14 (others -0.16)
+SELL
+                  n   net     win  n1    h1    n2    h2
+sector                                                 
+NIFTYBANK         3  0.66  100.00   1  1.52   2.0  0.24
+NIFTYCONSUMER    36  0.26   52.78  21  0.23  15.0  0.30
+NIFTYPSUBANK      8  0.25   37.50   5  0.27   3.0  0.22
+NIFTYREALTY       8  0.11   37.50   4 -0.30   4.0  0.53
+NIFTYFMCG        17  0.05   47.06  11 -0.21   6.0  0.51
+NIFTYPHARMA       9 -0.05   55.56   5 -0.54   4.0  0.55
+NIFTYPVTBANK      9 -0.06   55.56   7 -0.09   2.0  0.06
+NIFTYFINSERVICE  51 -0.14   41.18  31  0.09  20.0 -0.50
+NIFTYINFRA       59 -0.17   32.20  30 -0.25  29.0 -0.08
+NIFTYMETAL       10 -0.20   40.00   6 -0.05   4.0 -0.43
+NIFTYENERGY      27 -0.22   40.74  15 -0.21  12.0 -0.24
+NIFTYHEALTHCARE   3 -0.26   33.33   3 -0.26   NaN   NaN
+NIFTYIT          17 -0.32   41.18  12 -0.08   5.0 -0.90
+NIFTYAUTO        16 -0.51   18.75   7 -0.60   9.0 -0.44
+   half1 vs half2 rank corr -0.12; sectors positive in half 1: 4 -> half 2 net -0.11 (others -0.11)
+
+all sectors +flow 5d 1%: trades 937 days 477 per month 26.0 exits {'stop': 0.64, 'target': 0.36, 'time': 0.01}

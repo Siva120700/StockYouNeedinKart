@@ -16,6 +16,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddHostedService<StockYouNeed.Worker.DailySyncHostedService>();
 builder.Services.AddHostedService<StockYouNeed.Worker.LtpPollHostedService>();
 builder.Services.AddHostedService<StockYouNeed.Worker.NiftyOrbPollHostedService>();
+builder.Services.AddHostedService<StockYouNeed.Worker.PaperWalletHostedService>();
+builder.Services.AddHostedService<StockYouNeed.Worker.OrderFlowHostedService>();
 
 var host = builder.Build();
 

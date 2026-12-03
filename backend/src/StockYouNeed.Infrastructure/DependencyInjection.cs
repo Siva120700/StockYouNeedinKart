@@ -52,6 +52,8 @@ public static class DependencyInjection
         services.AddScoped<IOptionsIntradayRepository, OptionsIntradayRepository>();
         services.AddScoped<INiftyOrbRepository, NiftyOrbRepository>();
         services.AddScoped<IIndexOptionNotificationRepository, IndexOptionNotificationRepository>();
+        services.AddScoped<Application.Paper.IPaperRepository, PaperRepository>();
+        services.AddScoped<Application.OrderFlow.IOrderFlowRepository, OrderFlowRepository>();
         services.AddSingleton<DatabaseMigrator>();
 
         return services;

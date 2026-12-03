@@ -111,8 +111,8 @@ export default function PositionsPage() {
       }),
       columnFactories.createStatusColumn<PositionRow>(
         {
-          buy: { label: "BUY", color: "#2e7d32" },
-          sell: { label: "SELL", color: "#c62828" },
+          buy: { label: "BUY", color: "#1f9d55" },
+          sell: { label: "SELL", color: "#e5484d" },
         },
         {
           field: "side",
@@ -160,7 +160,7 @@ export default function PositionsPage() {
           {
             icon: <XCircle size={DEFAULT_SMALL_ICON_SIZE} />,
             tooltip: "Close",
-            color: "#c62828",
+            color: "#e5484d",
             onClick: (r) => void onClose(r),
           },
         ],

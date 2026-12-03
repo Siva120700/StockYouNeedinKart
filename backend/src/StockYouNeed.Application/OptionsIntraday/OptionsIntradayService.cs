@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using StockYouNeed.Application.Abstractions;
 using StockYouNeed.Application.Outcomes;
 using StockYouNeed.Application.Signals;
+using StockYouNeed.Application.OrderFlow;
 using StockYouNeed.Domain;
 
 namespace StockYouNeed.Application.OptionsIntraday;
@@ -143,13 +144,13 @@ public sealed class OptionsIntradayService
                         reasons.Add($"Futures premium {premPct:+0.00;-0.00}%");
                     }
 
-                    buildUp = ClassifyBuildUp(liq.Side, fOi, fut.LastOi, premPct);
+                    buildUp = FuturesBuildUp.Classify(fLtp, fut.LastLtp, fOi, fut.LastOi, premPct);
                     if (fut.LastOi is not null && fOi is not null)
                         reasons.Add(buildUp ?? "Futures OI checked");
 
                     await _repo.UpdateNfoQuoteAsync(fut.SymbolToken, fLtp, fOi, ct);
 
-                    if (IsConflict(liq.Side, buildUp))
+                    if (FuturesBuildUp.IsConflict(liq.Side, buildUp))
                     {
                         await PersistSkipped(runId, userId, liq, source, entry, sl, t1, t2, t3, spot,
                             buildUp, premPct, confidence, reasons,
@@ -425,22 +426,4 @@ public sealed class OptionsIntradayService
         var mid = (bid.Value + ask.Value) / 2m;
         return mid <= 0 ? null : Math.Round((ask.Value - bid.Value) / mid * 100m, 4);
     }
-
-    private static string ClassifyBuildUp(string side, long? newOi, long? oldOi, decimal? premiumPct)
-    {
-        if (newOi is null || oldOi is null || oldOi == 0)
-            return premiumPct is > 0 ? "premium_positive" : premiumPct is < 0 ? "premium_negative" : "oi_unknown";
-
-        var oiUp = newOi > oldOi;
-        // Without future price direction series, use signal side + OI as soft label.
-        if (side == SignalSides.Buy && oiUp) return "long_buildup";
-        if (side == SignalSides.Sell && oiUp) return "short_buildup";
-        if (side == SignalSides.Buy && !oiUp) return "long_unwinding";
-        if (side == SignalSides.Sell && !oiUp) return "short_covering";
-        return "oi_flat";
-    }
-
-    private static bool IsConflict(string side, string? buildUp) =>
-        (side == SignalSides.Buy && buildUp is "short_buildup")
-        || (side == SignalSides.Sell && buildUp is "long_buildup");
 }

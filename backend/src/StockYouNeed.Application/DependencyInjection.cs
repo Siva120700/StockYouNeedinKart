@@ -33,6 +33,9 @@ public static class DependencyInjection
         services.AddScoped<Application.SectorRotation.SectorRotationService>();
         services.AddScoped<SpikeScanService>();
         services.AddScoped<BacktestService>();
+        services.AddScoped<Application.Paper.PaperTradingService>();
+        services.AddSingleton<Application.OrderFlow.OrderFlowRecorder>();
+        services.AddScoped<Application.OrderFlow.ClaudeTestScanner>();
         services.AddScoped<UniverseSeedService>();
         services.AddScoped<FnoUniverseSeedService>();
         services.AddScoped<MarketNewsService>();
