@@ -9,27 +9,27 @@ public static class WalletRules
 {
     public const decimal Capital = 300_000m;
     public const decimal MarginPct = MomentumFuturesService.StockFuturesMarginPct;
-    /// <summary>Most a single trade may lose at its stop, as a share of equity.</summary>
-    public const decimal MaxRiskPct = 2m;
+    /// <summary>Lots per trade. There is no risk-per-trade cap (the user's rule): a trade enters when its margin fits.</summary>
+    public const int LotsPerTrade = 1;
 
     public const string Smc = "smc";
     public static readonly string[] Families = [FlowRules.FreshCross, Smc, HourlyRules.Strategy];
 
     public static string Family(string strategy) => strategy.StartsWith("smc_", StringComparison.Ordinal) ? Smc : strategy;
 
+    /// <summary>No new trade is opened at or after this IST time, in any NSE strategy.</summary>
+    public static readonly TimeOnly NoNewTradesFrom = new(15, 0);
+
     /// <summary>Fresh cross trades on the cross alone; order flow is still recorded on each of its trades.</summary>
     public static bool NeedsOrderFlow(string strategy) => Family(strategy) != FlowRules.FreshCross;
 
     public static int MaxHoldDays(string strategy) => Family(strategy) == HourlyRules.Strategy ? HourlyRules.HoldDays : FlowRules.MaxHoldDays;
 
-    /// <summary>Whole lots that keep the loss at the stop within the risk limit and the margin within free equity; 0 = does not fit.</summary>
+    /// <summary>One lot when its margin fits in free equity and the stop is on the losing side; 0 = does not fit.</summary>
     public static int Lots(decimal equity, decimal marginUsed, decimal entry, decimal stop, int lotSize)
     {
-        if (equity <= 0 || entry <= 0 || lotSize <= 0) return 0;
-        var risk = Math.Abs(entry - stop) * lotSize;
-        var margin = entry * lotSize * MarginPct;
-        if (risk <= 0) return 0;
-        return (int)Math.Max(0, Math.Floor(Math.Min(equity * MaxRiskPct / 100m / risk, (equity - marginUsed) / margin)));
+        if (equity <= 0 || entry <= 0 || lotSize <= 0 || entry == stop) return 0;
+        return entry * lotSize * MarginPct * LotsPerTrade <= equity - marginUsed ? LotsPerTrade : 0;
     }
 
     public static decimal Margin(decimal entry, int lots, int lotSize) => Math.Round(entry * lots * lotSize * MarginPct, 2);
@@ -136,7 +136,16 @@ public sealed record WalletPosition(
     string Strategy, string Symbol, string Side, string Sector, DateTimeOffset EntryTime, decimal Entry, decimal Stop,
     decimal Target, int Lots, int LotSize, decimal Margin, decimal? LastPrice, decimal? Unrealized, DateTimeOffset? ExitTime,
     decimal? Exit, string? ExitReason, decimal? Pnl, bool? Passed, bool? OiOk = null, bool? AggressionOk = null,
-    bool? VolumeOk = null, bool? SectorOk = null, decimal? NetPct = null, int RulesVersion = 0);
+    bool? VolumeOk = null, bool? SectorOk = null, decimal? NetPct = null, int RulesVersion = 0,
+    decimal Basis = 0, decimal? Spot = null)
+{
+    /// <summary>The equity (cash) levels the exit is judged on; Stop and Target are those plus the entry's futures premium.</summary>
+    public decimal EquityStop => Stop - Basis;
+    public decimal EquityTarget => Target - Basis;
+    /// <summary>Rupee result of the whole position if it exits at the stop or at the target (futures price, before charges).</summary>
+    public decimal PnlAtStop => (Side == SignalSides.Buy ? Stop - Entry : Entry - Stop) * Lots * LotSize;
+    public decimal PnlAtTarget => (Side == SignalSides.Buy ? Target - Entry : Entry - Target) * Lots * LotSize;
+}
 
 public sealed record WalletSignals(int Total, int Passed, int Rejected, int NotJudged, int InWallet, int TooBig);
 

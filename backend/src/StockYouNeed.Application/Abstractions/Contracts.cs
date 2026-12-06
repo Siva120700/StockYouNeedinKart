@@ -44,6 +44,16 @@ public interface IAngelMarketDataClient
         string name, string expiryDateLabel, CancellationToken ct = default);
 }
 
+/// <summary>Live quotes pushed by Angel's WebSocket feed, kept in memory. Readers fall back to REST on a miss.</summary>
+public interface IAngelLiveFeed
+{
+    /// <summary>Subscribes these tokens (once each) and starts the connection if needed.</summary>
+    void Want(IReadOnlyDictionary<string, IReadOnlyList<string>> exchangeTokens);
+    /// <summary>The latest quote if it arrived within maxAge, else null.</summary>
+    AngelQuote? Get(string exchange, string token, TimeSpan maxAge);
+    bool Connected { get; }
+}
+
 public sealed class AngelQuote
 {
     public string Exchange { get; set; } = "";

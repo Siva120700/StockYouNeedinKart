@@ -145,4 +145,13 @@ public class OrderFlowTests
         Assert.Null(FlowRules.SectorOk(SignalSides.Buy, [up, up, null]));
         Assert.Null(FlowRules.SectorOk(SignalSides.Buy, [flat, flat, flat]));
     }
+
+    [Fact]
+    public void Every_strategy_skips_stops_wider_than_two_percent()
+    {
+        // INDIGO 4 Dec: entry 5633.5, stop 5499 = 2.39%.
+        Assert.False(FlowRules.StopAllowed(FlowRules.FreshCross, SignalSides.Buy, 5633.5m, 5499));
+        Assert.True(FlowRules.StopAllowed(FlowRules.FreshCross, SignalSides.Buy, 2654.8m, 2617.1m));
+        Assert.False(FlowRules.StopAllowed("smc_sweep", SignalSides.Sell, 100, 102.5m));
+    }
 }

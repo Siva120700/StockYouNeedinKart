@@ -54,15 +54,25 @@ public sealed class OrderFlowHostedService : BackgroundService
                 {
                     var n = await _recorder.SweepAsync(ct);
                     var o = n > 0 ? await _recorder.SweepOptionsAsync(start.AddSeconds(50), ct) : 0;
-                    _log.LogInformation("Order flow: {Futures} futures, {Options} options recorded", n, o);
+                    var (live, rest, up) = _recorder.TakeFeedStats();
+                    _log.LogInformation("Order flow: {Futures} futures, {Options} options recorded ({Live} quotes from live feed{Up}, {Rest} via API)",
+                        n, o, live, up ? "" : " [feed down]", rest);
                 }
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 _log.LogWarning("Order flow: {Message}", ex.Message);
             }
-            var left = start.AddMinutes(1) - DateTimeOffset.UtcNow;
-            if (left > TimeSpan.Zero) await Task.Delay(left, ct);
+            // Until the next minute's sweep, re-price open trades from the live feed every 10 seconds.
+            var next = start.AddMinutes(1);
+            while (DateTimeOffset.UtcNow < next)
+            {
+                var wait = next - DateTimeOffset.UtcNow;
+                await Task.Delay(wait < TimeSpan.FromSeconds(10) ? wait : TimeSpan.FromSeconds(10), ct);
+                if (next - DateTimeOffset.UtcNow < TimeSpan.FromSeconds(3) || !OrderFlowRecorder.IsBetween(DateTimeOffset.UtcNow, Open, Close)) continue;
+                try { await _recorder.QuickCheckAsync(ct); }
+                catch (Exception ex) when (ex is not OperationCanceledException) { _log.LogWarning("Order flow quick check: {Message}", ex.Message); }
+            }
         }
     }
 }

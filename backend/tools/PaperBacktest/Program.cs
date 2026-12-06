@@ -36,6 +36,40 @@ switch (args.FirstOrDefault())
     case "stoprule":
         await Validation.RunAsync(sp.GetRequiredService<IPaperRepository>(), args.ElementAtOrDefault(1) ?? "train", stopRuleOnly: true);
         break;
+    case "feedtest":
+        await FeedTest.RunAsync(sp, args[1..]);
+        break;
+    case "candles":
+    {
+        // candles <exchange> <token> <interval> "<from yyyy-MM-dd HH:mm>" "<to>"
+        var angel = sp.GetRequiredService<StockYouNeed.Infrastructure.Angel.AngelMarketDataClient>();
+        var m = typeof(StockYouNeed.Infrastructure.Angel.AngelMarketDataClient).GetMethod("FetchCandlesAsync",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+        var task = (Task<IReadOnlyList<StockYouNeed.Application.Abstractions.AngelCandle>>)m.Invoke(angel,
+            [args[1], args[2], args[3], DateTime.Parse(args[4]), DateTime.Parse(args[5]), CancellationToken.None])!;
+        foreach (var c in await task) Console.WriteLine($"{c.BarTime:HH:mm} O {c.Open} H {c.High} L {c.Low} C {c.Close} V {c.Volume}");
+        break;
+    }
+    case "reloadtest":
+        await ReloadTest.RunAsync(sp, args[1], args[2..]);
+        break;
+    case "gammatest":
+    {
+        // gammatest "2026-12-08 14:00": one gamma-watch tick as if it were that IST time (quotes are live/last).
+        var w = sp.GetRequiredService<StockYouNeed.Application.IndexOptions.GammaWatch>();
+        var t = new DateTimeOffset(DateTime.Parse(args[1]), TimeSpan.FromHours(5.5));
+        w.Clock = () => t;
+        await w.TickAsync();
+        foreach (var ix in StockYouNeed.Application.IndexOptions.GammaWatch.Indices)
+        {
+            var v = await sp.GetRequiredService<StockYouNeed.Application.IndexOptions.GammaQueryService>().ViewAsync(ix.Name);
+            Console.WriteLine($"{ix.Name}: next expiry {v.NextExpiry}; latest {v.Latest}");
+        }
+        break;
+    }
+    case "cryptoreplay":
+        await CryptoReplay.RunAsync(sp, int.Parse(args.ElementAtOrDefault(1) ?? "3"), Path.GetFullPath("results"));
+        break;
     case "validate":
         await Validation.RunAsync(sp.GetRequiredService<IPaperRepository>(), args.ElementAtOrDefault(1) ?? "train");
         break;

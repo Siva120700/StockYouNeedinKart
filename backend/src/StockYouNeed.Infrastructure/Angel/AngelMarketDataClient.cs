@@ -40,6 +40,15 @@ public sealed class AngelMarketDataClient : IAngelMarketDataClient
             _http.DefaultRequestHeaders.TryAddWithoutValidation("X-PrivateKey", _options.ApiKey);
     }
 
+    /// <summary>Session tokens for the WebSocket feed (logs in first if needed).</summary>
+    public async Task<(string Jwt, string Feed)> FeedCredentialsAsync(CancellationToken ct = default)
+    {
+        await EnsureSessionAsync(ct);
+        if (string.IsNullOrEmpty(_jwt) || string.IsNullOrEmpty(_feedToken))
+            throw new InvalidOperationException("Angel session has no feed token");
+        return (_jwt, _feedToken);
+    }
+
     public async Task EnsureSessionAsync(CancellationToken ct = default)
     {
         if (!_options.Enabled)

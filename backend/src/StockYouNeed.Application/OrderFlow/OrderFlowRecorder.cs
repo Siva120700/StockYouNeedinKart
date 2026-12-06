@@ -73,6 +73,8 @@ public interface IOrderFlowRepository
     Task<IReadOnlyList<StrategyWalletView>> WalletViewsAsync(CancellationToken ct = default);
     /// <summary>Closes of today's completed hourly cash candles, per stock, oldest first.</summary>
     Task<IReadOnlyDictionary<Guid, List<decimal>>> TodayHourClosesAsync(DateTimeOffset now, CancellationToken ct = default);
+    /// <summary>Today's recorded one-minute samples of each stock's current futures contract, oldest first.</summary>
+    Task<IReadOnlyDictionary<Guid, List<FlowSample>>> TodaySamplesAsync(DateTimeOffset now, CancellationToken ct = default);
     /// <summary>Cash-price candles for one stock: "1d" (~6 months), "1h" (~1 month) or "5m" (recorded today).</summary>
     Task<IReadOnlyList<ChartBar>> ChartBarsAsync(string symbol, string interval, CancellationToken ct = default);
 }
@@ -114,16 +116,26 @@ public sealed class OrderFlowRecorder
         public readonly HashSet<string> Done = [];
     }
     private List<FlowCandidate> _open = [];
+    /// <summary>Signals that came before the 15-minute order-flow window existed (opening minutes, or just after a
+    /// restart). Re-checked every minute; judged and entered at that minute's price once the window is there.</summary>
+    private readonly List<(FlowSetup Setup, DateTimeOffset Since)> _waiting = [];
+    /// <summary>Fresh-cross trades entered without a verdict (they do not need one); their checks are filled in later.</summary>
+    private readonly List<FlowCandidate> _unjudged = [];
+    private static readonly TimeSpan MaxWait = TimeSpan.FromMinutes(20);
     private readonly Dictionary<Guid, List<FlowSample>> _samples = [];
     private int _optionCursor;
 
     /// <summary>Replaced only by tests.</summary>
     public Func<DateTimeOffset> Clock { get; set; } = () => DateTimeOffset.UtcNow;
 
-    public OrderFlowRecorder(IServiceScopeFactory scopes, IAngelMarketDataClient angel, ILogger<OrderFlowRecorder> log)
+    private readonly IAngelLiveFeed? _feed;
+    private int _liveHits, _restHits;
+
+    public OrderFlowRecorder(IServiceScopeFactory scopes, IAngelMarketDataClient angel, ILogger<OrderFlowRecorder> log, IAngelLiveFeed? feed = null)
     {
         _scopes = scopes;
         _angel = angel;
+        _feed = feed;
         _log = log;
     }
 
@@ -161,6 +173,8 @@ public sealed class OrderFlowRecorder
 
         var sectors = await repo.SectorsAsync(ct);
         _peers = [];
+        _waiting.Clear();
+        _unjudged.Clear();
         foreach (var g in sectors.Where(s => _front.ContainsKey(s.Key)).GroupBy(s => s.Value, s => s.Key))
         {
             var ids = g.ToArray();
@@ -203,6 +217,11 @@ public sealed class OrderFlowRecorder
         {
             _log.LogWarning("Order flow: recording without setups today. {Message}", ex.Message);
         }
+        try { await ReloadTodayAsync(repo, now, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _log.LogWarning("Order flow: could not reload today's record; starting fresh. {Message}", ex.Message);
+        }
         _prepared = today;
         _log.LogInformation("Order flow ready: {F} futures, {O} option underlyings, {S} cross setups, {M} SMC setups, {H} hourly setups, {P} open paper trades",
             _front.Count, _options.Count, _setups.Count, _smc.Values.Sum(l => l.Count), _hourly.Values.Sum(l => l.Count), _open.Count);
@@ -226,7 +245,7 @@ public sealed class OrderFlowRecorder
                 .DistinctBy(t => t.SymbolToken).ToList();
             if (cash.Count > 0) ask["NSE"] = cash.Select(t => t.SymbolToken).ToArray();
             var ids = cash.ToDictionary(t => t.SymbolToken, t => t.InstrumentId);
-            var got = await QuoteAsync(ask, ct);
+            var got = await QuoteAsync(ask, ct, live: true);
             var at = Clock();
             foreach (var q in got)
             {
@@ -260,6 +279,7 @@ public sealed class OrderFlowRecorder
             if (l.Count > 60) l.RemoveAt(0);
         }
         foreach (var (r, prev) in now) await DetectAsync(repo, r, prev, ct);
+        await RetryAsync(repo, now.Select(x => x.Row).ToList(), ct);
         await HourlyAsync(repo, now.Select(x => x.Row).ToList(), ct);
         await SnapshotWalletsAsync(repo, rows, ct);
         return rows.Count;
@@ -289,33 +309,7 @@ public sealed class OrderFlowRecorder
     {
         var closed = new List<(FlowSnapshot Row, HourState State, decimal Close)>();
         foreach (var r in rows)
-        {
-            if (r.Sample.Spot is not decimal spot) continue;
-            var slot = HourlyRules.Slot(TimeOnly.FromDateTime(r.Sample.Time.ToOffset(Ist).DateTime));
-            if (!_hours.TryGetValue(r.InstrumentId, out var h))
-            {
-                _hours[r.InstrumentId] = h = new HourState();
-                // Started mid-session: a stock already past its level, or whose earlier hour closed past it, has had
-                // its first close beyond. Entering on a later one would be a different, late trade.
-                if (slot > 0 && _hourly.TryGetValue(r.InstrumentId, out var mine))
-                    foreach (var s in mine)
-                        if (HourlyRules.ClosedBeyond(s, spot)
-                            || (_earlier.TryGetValue(r.InstrumentId, out var cl) && cl.Any(c => HourlyRules.ClosedBeyond(s, c))))
-                            h.Done.Add(s.Side);
-            }
-            else
-            {
-                h.Flow += HourlyRules.FlowStep(h.Close, spot, h.Volume, r.Sample.Volume);
-                // The candle just ended counts only if it was recorded up to its last minutes.
-                if (slot == h.Slot + 1 && slot <= HourlyRules.LastEntrySlot
-                    && TimeOnly.FromDateTime(h.Time.ToOffset(Ist).DateTime) >= HourlyRules.SlotStart(slot).AddMinutes(-3))
-                    closed.Add((r, h, h.Close));
-            }
-            h.Slot = slot;
-            h.Close = spot;
-            h.Time = r.Sample.Time;
-            h.Volume = r.Sample.Volume;
-        }
+            if (StepHour(r.InstrumentId, r.Sample) is var (h, close)) closed.Add((r, h, close));
         // Sector flow is read only after every stock's flow for this minute is in. Many stocks close beyond their
         // level in the same minute and the wallet holds only a few, so the best reward to risk goes first.
         var due = new List<(FlowSnapshot R, HourState H, FlowSetup S, decimal Rr)>();
@@ -348,12 +342,120 @@ public sealed class OrderFlowRecorder
         }
     }
 
-    private async Task EnterAsync(IOrderFlowRepository repo, FlowSnapshot r, FlowSetup s, CancellationToken ct)
+    /// <summary>Each minute: judges waiting signals whose window is now complete, and fills in deferred fresh-cross checks.</summary>
+    private async Task RetryAsync(IOrderFlowRepository repo, List<FlowSnapshot> rows, CancellationToken ct)
+    {
+        var byId = rows.ToDictionary(r => r.InstrumentId);
+        foreach (var (s, since) in _waiting.ToList())
+        {
+            if (Clock() - since > MaxWait)
+            {
+                _waiting.Remove((s, since));
+                _log.LogInformation("Order flow gave up {Strategy} {Symbol}: no 15-min window after {Min} min", s.Strategy, s.Symbol, MaxWait.TotalMinutes);
+                continue;
+            }
+            if (!byId.TryGetValue(s.InstrumentId, out var r) || !_samples.TryGetValue(s.InstrumentId, out var l) || FlowRules.Window(l) is null) continue;
+            _waiting.Remove((s, since));
+            _log.LogInformation("Order flow window ready for waiting {Strategy} {Symbol}; judging now", s.Strategy, s.Symbol);
+            await EnterAsync(repo, r, s, ct, retry: true);
+        }
+        foreach (var c in _unjudged.ToList())
+        {
+            if (c.ExitTime is not null || Clock() - c.EntryTime > MaxWait + TimeSpan.FromMinutes(5)) { _unjudged.Remove(c); continue; }
+            if (!byId.TryGetValue(c.InstrumentId, out var r) || !_samples.TryGetValue(c.InstrumentId, out var l)
+                || FlowRules.Window(l) is not { } w) continue;
+            _unjudged.Remove(c);
+            c.Checks = await ChecksAsync(repo, c.InstrumentId, c.Side, w, r.Sample.Time, ct);
+            await repo.UpdateCandidateAsync(c, ct);
+            _log.LogInformation("Order flow judged later {Strategy} {Symbol}: passed={Passed} {Checks}", c.Strategy, c.Symbol, c.Checks.Passed, c.Checks);
+        }
+    }
+
+    private async Task<FlowChecks> ChecksAsync(IOrderFlowRepository repo, Guid id, string side, List<FlowSample>? w, DateTimeOffset at, CancellationToken ct)
+    {
+        var peers = _peers.TryGetValue(id, out var p) ? p : [];
+        return new(FlowRules.OiOk(side, w), FlowRules.AggressionOk(side, w),
+            FlowRules.VolumeOk(w, await repo.NormalVolumeAsync(id, at, ct)),
+            FlowRules.SectorOk(side, peers.Select(x => _samples.TryGetValue(x, out var l) ? FlowRules.Window(l) : null)));
+    }
+
+    /// <summary>
+    /// Advances one stock's 15-minute candle by one sample. Returns the candle that just closed when this sample is the
+    /// first of the next candle and the closed one was recorded up to its last minutes.
+    /// </summary>
+    private (HourState State, decimal Close)? StepHour(Guid id, FlowSample x)
+    {
+        if (x.Spot is not decimal spot) return null;
+        (HourState, decimal)? result = null;
+        var slot = HourlyRules.Slot(TimeOnly.FromDateTime(x.Time.ToOffset(Ist).DateTime));
+        if (!_hours.TryGetValue(id, out var h))
+        {
+            _hours[id] = h = new HourState();
+            // First sample seen today after 09:30: a stock already past its level, or whose earlier hour closed past it,
+            // has had its first close beyond. Entering on a later one would be a different, late trade.
+            if (slot > 0 && _hourly.TryGetValue(id, out var mine))
+                foreach (var s in mine)
+                    if (HourlyRules.ClosedBeyond(s, spot)
+                        || (_earlier.TryGetValue(id, out var cl) && cl.Any(c => HourlyRules.ClosedBeyond(s, c))))
+                        h.Done.Add(s.Side);
+        }
+        else
+        {
+            h.Flow += HourlyRules.FlowStep(h.Close, spot, h.Volume, x.Volume);
+            // The candle just ended counts only if it was recorded up to its last minutes.
+            if (slot == h.Slot + 1 && slot <= HourlyRules.LastEntrySlot
+                && TimeOnly.FromDateTime(h.Time.ToOffset(Ist).DateTime) >= HourlyRules.SlotStart(slot).AddMinutes(-3))
+                result = (h, h.Close);
+        }
+        h.Slot = slot;
+        h.Close = spot;
+        h.Time = x.Time;
+        h.Volume = x.Volume;
+        return result;
+    }
+
+    /// <summary>
+    /// After a restart: rebuilds the order-flow windows and today's 15-minute candles from the recorded samples, so the
+    /// restart neither blinds order flow for 15 minutes nor loses a candle that closes across it. Closes already in the
+    /// record were judged (or missed) at the time and only mark their setups as done; the first live sample then closes
+    /// the candle in progress exactly as if the Worker had never stopped.
+    /// </summary>
+    private async Task ReloadTodayAsync(IOrderFlowRepository repo, DateTimeOffset now, CancellationToken ct)
+    {
+        var all = await repo.TodaySamplesAsync(now, ct);
+        int windows = 0, stocks = 0;
+        foreach (var (id, list) in all)
+        {
+            if (!_front.ContainsKey(id) || list.Count == 0) continue;
+            stocks++;
+            foreach (var x in list)
+                if (StepHour(id, x) is var (h, close) && _hourly.TryGetValue(id, out var mine))
+                    foreach (var s in mine.Where(s => HourlyRules.ClosedBeyond(s, close)))
+                        h.Done.Add(s.Side);
+            // Only a recent record continues the window: after a long gap the old samples would describe another time.
+            if (now - list[^1].Time <= TimeSpan.FromMinutes(4))
+            {
+                _samples[id] = list.TakeLast(60).ToList();
+                if (FlowRules.Window(_samples[id]) is not null) windows++;
+            }
+            else _hours.Remove(id);
+        }
+        if (stocks > 0)
+            _log.LogInformation("Order flow reloaded today's record: {Stocks} stocks, {Windows} with a ready 15-min window", stocks, windows);
+    }
+
+    private async Task EnterAsync(IOrderFlowRepository repo, FlowSnapshot r, FlowSetup s, CancellationToken ct, bool retry = false)
     {
         var x = r.Sample;
         var ist = x.Time.ToOffset(Ist);
         var family = WalletRules.Family(s.Strategy);
         var smc = family == WalletRules.Smc;
+        // No new trade from 15:00 IST, in any strategy (open trades are still managed to their exits).
+        if (TimeOnly.FromDateTime(ist.DateTime) >= WalletRules.NoNewTradesFrom)
+        {
+            _log.LogInformation("Order flow skipped {Strategy} {Symbol}: no new trades after 15:00", s.Strategy, s.Symbol);
+            return;
+        }
         // One open trade per stock in each strategy family, whichever setup comes first.
         if (_open.Any(c => c.InstrumentId == r.InstrumentId && WalletRules.Family(c.Strategy) == family)) return;
         // Entry pays the spread. Without a two-sided quote there is no price anyone could have got.
@@ -380,27 +482,39 @@ public sealed class OrderFlowRecorder
         }
 
         var w = FlowRules.Window(_samples[r.InstrumentId]);
-        var peers = _peers.TryGetValue(r.InstrumentId, out var p) ? p : [];
+        // SMC and the 15-min cross need a verdict to enter: without the window, wait and retry each minute.
+        if (w is null && WalletRules.NeedsOrderFlow(s.Strategy) && !retry)
+        {
+            if (!_waiting.Any(q => q.Setup.InstrumentId == s.InstrumentId && q.Setup.Strategy == s.Strategy && q.Setup.Side == s.Side))
+            {
+                _waiting.Add((s, x.Time));
+                _log.LogInformation("Order flow waiting {Strategy} {Side} {Symbol}: 15-min window not ready, re-checking every minute",
+                    s.Strategy, s.Side, s.Symbol);
+            }
+            return;
+        }
         var c = new FlowCandidate
         {
             TradeDate = DateOnly.FromDateTime(ist.DateTime), InstrumentId = s.InstrumentId, Symbol = s.Symbol,
             Strategy = s.Strategy, Side = s.Side, Sector = s.Sector, SectorScore = s.SectorScore, SymbolToken = r.Token, Expiry = r.Expiry,
             LotSize = _front[r.InstrumentId].LotSize, EntryTime = x.Time, Entry = entry, Basis = basis,
             InitialStop = stop, Stop = stop, Target = target,
-            Checks = new(FlowRules.OiOk(s.Side, w), FlowRules.AggressionOk(s.Side, w),
-                FlowRules.VolumeOk(w, await repo.NormalVolumeAsync(s.InstrumentId, x.Time, ct)),
-                FlowRules.SectorOk(s.Side, peers.Select(id =>
-                    _samples.TryGetValue(id, out var l) ? FlowRules.Window(l) : null)))
+            Checks = await ChecksAsync(repo, s.InstrumentId, s.Side, w, x.Time, ct)
         };
         if (!await repo.InsertCandidateAsync(c, ct)) return;
         _open.Add(c);
+        if (w is null) _unjudged.Add(c);
         // SMC and hourly cross need order flow to pass; fresh cross trades on the cross alone. Everything else stays
         // as a paper record with its checks, so passed and rejected trades can be compared.
         if (c.Checks.Passed == true || !WalletRules.NeedsOrderFlow(c.Strategy))
         {
             var (equity, margin) = await WalletStateAsync(repo, family, ct);
-            var lots = WalletRules.Lots(equity, margin, c.Entry, c.InitialStop, c.LotSize);
-            if (lots > 0)
+            // One futures position per stock in a wallet; a second stock only when free cash covers its margin.
+            var holds = _open.Any(o => o != c && o.InWallet && o.ExitTime is null && o.Symbol == c.Symbol
+                                       && WalletRules.Family(o.Strategy) == family);
+            var lots = holds ? 0 : WalletRules.Lots(equity, margin, c.Entry, c.InitialStop, c.LotSize);
+            if (holds) _log.LogInformation("Wallet {Family}: already holds {Symbol}", family, c.Symbol);
+            else if (lots > 0)
             {
                 c.InWallet = true;
                 c.Lots = lots;
@@ -415,6 +529,37 @@ public sealed class OrderFlowRecorder
             c.Strategy, c.Side, c.Symbol, c.Sector, c.Entry, c.Checks.Passed, c.Checks);
     }
 
+    /// <summary>
+    /// Between minute sweeps: every open trade is re-priced from the live feed (quotes under 15 seconds old) and its stop,
+    /// target and time exits checked, so exits happen within about ten seconds. Nothing is recorded as a sample.
+    /// </summary>
+    public async Task<int> QuickCheckAsync(CancellationToken ct = default)
+    {
+        if (_feed is null || !_feed.Connected || _open.Count == 0) return 0;
+        await using var scope = _scopes.CreateAsyncScope();
+        var repo = scope.ServiceProvider.GetRequiredService<IOrderFlowRepository>();
+        var n = 0;
+        foreach (var g in _open.Where(c => c.ExitTime is null).GroupBy(c => c.SymbolToken).ToList())
+        {
+            if (_feed.Get("NFO", g.Key, TimeSpan.FromSeconds(15)) is not { Ltp: > 0 } q) continue;
+            var c0 = g.First();
+            decimal? cash = _cash.TryGetValue(c0.InstrumentId, out var ct0)
+                && _feed.Get("NSE", ct0.SymbolToken, TimeSpan.FromSeconds(15)) is { Ltp: > 0 } cq ? cq.Ltp : null;
+            var sample = new FlowSample(Clock(), q.Ltp.Value, q.TradeVolume ?? 0, q.OpenInterest ?? 0, q.BestBid, q.BestAsk, cash);
+            await ManageAsync(repo, new FlowSnapshot(c0.InstrumentId, g.Key, c0.Expiry, sample, null, null, null), ct);
+            // Every open trade, in a wallet or kept as a research record, shows its live price.
+            foreach (var c in g.Where(c => c.ExitTime is null))
+            {
+                var mark = c.Side == SignalSides.Buy ? q.BestBid : q.BestAsk;
+                if (mark is not > 0 || mark == c.LastPrice) continue;
+                c.LastPrice = mark;
+                await repo.UpdateCandidateAsync(c, ct);
+            }
+            n++;
+        }
+        return n;
+    }
+
     private async Task ManageAsync(IOrderFlowRepository repo, FlowSnapshot r, CancellationToken ct)
     {
         foreach (var c in _open.Where(c => c.SymbolToken == r.Token).ToList())
@@ -427,8 +572,12 @@ public sealed class OrderFlowRecorder
             var ist = x.Time.ToOffset(Ist);
             var today = DateOnly.FromDateTime(ist.DateTime);
             var late = TimeOnly.FromDateTime(ist.DateTime) >= new TimeOnly(15, 15);
-            var reason = (price - c.Stop) * d <= 0 ? "stop"
-                : (price - c.Target) * d >= 0 ? "target"
+            // Stop and target are judged on the equity (cash) price against the equity levels they came from (stored
+            // with the entry's futures premium added); the future is then closed at its own bid/ask. Without a cash
+            // price, the futures price less that premium stands in.
+            var equity = x.Spot is > 0 ? x.Spot.Value : price - c.Basis;
+            var reason = (equity - (c.Stop - c.Basis)) * d <= 0 ? "stop"
+                : (equity - (c.Target - c.Basis)) * d >= 0 ? "target"
                 : late && today >= c.Expiry.AddDays(-1) ? "expiry"
                 : late && today >= c.TradeDate.AddDays(WalletRules.MaxHoldDays(c.Strategy) * 7 / 5) ? "time" : null;
             if (reason is null) continue;
@@ -507,18 +656,49 @@ public sealed class OrderFlowRecorder
         return n;
     }
 
+    /// <summary>
+    /// Futures and cash come from the WebSocket feed when it has a quote from the last 90 seconds; anything missing
+    /// (feed down, a token that has not ticked) is fetched over REST as before, so the feed can only add coverage.
+    /// </summary>
     private async Task<IReadOnlyList<AngelQuote>> QuoteAsync(
-        Dictionary<string, IReadOnlyList<string>> ask, CancellationToken ct)
+        Dictionary<string, IReadOnlyList<string>> ask, CancellationToken ct, bool live = false)
     {
+        var got = new List<AngelQuote>();
+        var miss = ask;
+        if (live && _feed is not null)
+        {
+            _feed.Want(ask);
+            miss = [];
+            foreach (var (ex, tokens) in ask)
+            {
+                var left = new List<string>();
+                foreach (var t in tokens)
+                    if (_feed.Get(ex, t, TimeSpan.FromSeconds(90)) is { } q) got.Add(q);
+                    else left.Add(t);
+                if (left.Count > 0) miss[ex] = left;
+            }
+            _liveHits += got.Count;
+        }
+        if (miss.Count == 0) return got;
         try
         {
-            return await _angel.GetQuotesAsync(QuoteModes.Full, ask, ct);
+            var rest = await _angel.GetQuotesAsync(QuoteModes.Full, miss, ct);
+            if (live) _restHits += rest.Count;
+            got.AddRange(rest);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             _log.LogWarning("Order flow quotes: {Message}", ex.Message);
-            return [];
         }
+        return got;
+    }
+
+    /// <summary>Quotes served by the live feed and by REST since the last call, then resets.</summary>
+    public (int Live, int Api, bool Connected) TakeFeedStats()
+    {
+        var r = (_liveHits, _restHits, _feed?.Connected ?? false);
+        _liveHits = _restHits = 0;
+        return r;
     }
 
     public static bool TradedToday(string rawJson, DateTimeOffset now)

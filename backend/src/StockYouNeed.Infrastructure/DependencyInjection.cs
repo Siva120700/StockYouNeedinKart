@@ -32,6 +32,8 @@ public static class DependencyInjection
         services.AddHttpClient<AngelMarketDataClient>();
         services.AddSingleton<AngelMarketDataClient>();
         services.AddSingleton<IAngelMarketDataClient>(sp => sp.GetRequiredService<AngelMarketDataClient>());
+        services.AddSingleton<Angel.AngelLiveFeed>();
+        services.AddSingleton<IAngelLiveFeed>(sp => sp.GetRequiredService<Angel.AngelLiveFeed>());
         services.AddHttpClient(MarketNewsService.HttpClientName, client =>
         {
             client.Timeout = TimeSpan.FromSeconds(20);
@@ -54,6 +56,10 @@ public static class DependencyInjection
         services.AddScoped<IIndexOptionNotificationRepository, IndexOptionNotificationRepository>();
         services.AddScoped<Application.Paper.IPaperRepository, PaperRepository>();
         services.AddScoped<Application.OrderFlow.IOrderFlowRepository, OrderFlowRepository>();
+        services.AddHttpClient<Crypto.BinanceFuturesClient>(c => c.Timeout = TimeSpan.FromSeconds(15));
+        services.AddSingleton<Application.Crypto.ICryptoMarket>(sp => sp.GetRequiredService<Crypto.BinanceFuturesClient>());
+        services.AddScoped<Application.Crypto.ICryptoRepository, CryptoRepository>();
+        services.AddScoped<Application.IndexOptions.IGammaRepository, GammaRepository>();
         services.AddSingleton<DatabaseMigrator>();
 
         return services;

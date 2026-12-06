@@ -31,8 +31,8 @@ for ($i = 0; $i -lt 60; $i++) {
 if ($LASTEXITCODE -ne 0) { Write-Note "database did not become ready; the keep-alive loops will retry" }
 else { Write-Note "database ready" }
 
-foreach ($t in "Worker", "Api", "Web") {
+foreach ($t in "Worker", "Api", "Web", "Share", "Tunnel") {
   Start-Process powershell.exe -WindowStyle Hidden -ArgumentList @(
     "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $PSScriptRoot "claude-test-keepalive.ps1"), "-Target", $t)
 }
-Write-Note "keep-alive loops launched (Worker, Api, Web)"
+Write-Note "keep-alive loops launched (Worker, Api, Web, Share, Tunnel)"

@@ -59,6 +59,10 @@ public sealed class DatabaseMigrator
             Path.Combine(databaseRoot, "034_paper_trading.sql"),
             Path.Combine(databaseRoot, "035_order_flow.sql"),
             Path.Combine(databaseRoot, "036_strategy_wallets.sql"),
+            Path.Combine(databaseRoot, "037_crypto_wallets.sql"),
+            Path.Combine(databaseRoot, "038_gamma_watch.sql"),
+            Path.Combine(databaseRoot, "039_gamma_indices.sql"),
+            Path.Combine(databaseRoot, "039_crypto_hourly_levels.sql"),
         };
 
         await using var conn = new NpgsqlConnection(_db.ConnectionString);

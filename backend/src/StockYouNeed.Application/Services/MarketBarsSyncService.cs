@@ -150,12 +150,14 @@ public sealed class MarketBarsSyncService
 
                 foreach (var candle in candles.OrderByDescending(c => c.TradeDate).Take(lookback))
                 {
+                    // Angel's index candles sometimes have an open (or close) a tick outside high/low. The table rejects
+                    // that, and one bad day used to abort the rest of the symbol's history; widen the range instead.
                     await _market.UpsertMarketBarAsync(
                         token.InstrumentId,
                         candle.TradeDate,
                         candle.Open,
-                        candle.High,
-                        candle.Low,
+                        Math.Max(candle.High, Math.Max(candle.Open, candle.Close)),
+                        Math.Min(candle.Low, Math.Min(candle.Open, candle.Close)),
                         candle.Close,
                         candle.Volume,
                         ct);

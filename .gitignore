@@ -9,3 +9,5 @@ frontend/dist/
 .env
 .env.local
 *.log
+frontend/dist-share/
+share/share.local.json

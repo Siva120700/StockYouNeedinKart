@@ -22,6 +22,7 @@ import ZenSyncStatusIcon from "../shared/ZenSyncStatusIcon";
 import IstLiveClock from "../shared/IstLiveClock";
 import PremiumCalculatorPopover from "../shared/PremiumCalculatorPopover";
 import IndexOptionNotificationBell from "./IndexOptionNotificationBell";
+import { SHARE } from "../../share";
 import {
   DEFAULT_ICON_SIZE,
   DEFAULT_LEFT_DRAWER_WIDTH,
@@ -121,6 +122,9 @@ function ThemeToggle() {
 
 const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
   const [leftOpenOnMobile, setLeftOpenOnMobile] = useState(true);
+  // Phone menu has its own state: sharing the desktop "open" flag mounted it open, and the closed drawer then
+  // stayed as an invisible layer over the page that swallowed every tap.
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [leftDocked, setLeftDocked] = useState(true);
   const [leftWidth, setLeftWidth] = useState(DEFAULT_LEFT_DRAWER_WIDTH);
   const [isResizingLeft, setIsResizingLeft] = useState(false);
@@ -145,11 +149,11 @@ const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const handleMobileLeftDrawerOpen = useCallback(() => {
-    setLeftOpenOnMobile(true);
+    setMobileMenuOpen(true);
   }, []);
 
   const handleMobileLeftDrawerClose = useCallback(() => {
-    setLeftOpenOnMobile(false);
+    setMobileMenuOpen(false);
   }, []);
 
   const handleLeftDrawerDock = useCallback(() => {
@@ -238,9 +242,8 @@ const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
         <Drawer
           variant="temporary"
           anchor="left"
-          open={leftOpenOnMobile}
+          open={mobileMenuOpen}
           onClose={handleMobileLeftDrawerClose}
-          ModalProps={{ keepMounted: true }}
         >
           <Box sx={{ width: { xs: "75vw", sm: 280 } }}>
             <LeftPanel
@@ -354,7 +357,7 @@ const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
                 spacing={1}
                 alignItems="center"
                 justifyContent="space-between"
-                sx={{ px: 2.5, pr: 4 }}
+                sx={{ px: isMobile ? 1 : 2.5, pr: isMobile ? 1 : 4 }}
                 width="100%"
               >
                 <Stack direction="row" spacing={1} alignItems="center">
@@ -366,8 +369,8 @@ const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
                           ? handleMobileLeftDrawerOpen
                           : handleLeftDrawerDock
                       }
-                      onMouseEnter={handleMouseEnter}
-                      onMouseLeave={handleMouseLeave}
+                      onMouseEnter={isMobile ? undefined : handleMouseEnter}
+                      onMouseLeave={isMobile ? undefined : handleMouseLeave}
                       edge="start"
                       sx={{
                         borderRadius: 1,
@@ -393,9 +396,9 @@ const ZenPrimaryLayout: React.FC<ZenPrimaryLayoutProps> = ({ children }) => {
                   {breadcrumbActions}
                   <IstLiveClock />
                   <ThemeToggle />
-                  <PremiumCalculatorPopover />
-                  <IndexOptionNotificationBell />
-                  <ZenSyncStatusIcon isSyncing={isSyncing} />
+                  {!SHARE && <PremiumCalculatorPopover />}
+                  {!SHARE && <IndexOptionNotificationBell />}
+                  {!SHARE && <ZenSyncStatusIcon isSyncing={isSyncing} />}
                 </Stack>
               </Stack>
 

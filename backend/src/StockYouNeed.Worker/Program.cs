@@ -11,6 +11,9 @@ builder.Configuration.AddJsonFile(
     optional: true,
     reloadOnChange: true);
 
+// Binance is polled every minute; its per-request logs would bury everything else.
+builder.Logging.AddFilter("System.Net.Http.HttpClient.BinanceFuturesClient", LogLevel.Warning);
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddHostedService<StockYouNeed.Worker.DailySyncHostedService>();
@@ -18,6 +21,8 @@ builder.Services.AddHostedService<StockYouNeed.Worker.LtpPollHostedService>();
 builder.Services.AddHostedService<StockYouNeed.Worker.NiftyOrbPollHostedService>();
 builder.Services.AddHostedService<StockYouNeed.Worker.PaperWalletHostedService>();
 builder.Services.AddHostedService<StockYouNeed.Worker.OrderFlowHostedService>();
+builder.Services.AddHostedService<StockYouNeed.Worker.CryptoHostedService>();
+builder.Services.AddHostedService<StockYouNeed.Worker.GammaHostedService>();
 
 var host = builder.Build();
 

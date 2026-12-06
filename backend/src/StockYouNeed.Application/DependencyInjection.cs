@@ -36,6 +36,11 @@ public static class DependencyInjection
         services.AddScoped<Application.Paper.PaperTradingService>();
         services.AddSingleton<Application.OrderFlow.OrderFlowRecorder>();
         services.AddScoped<Application.OrderFlow.ClaudeTestScanner>();
+        services.AddSingleton<Crypto.CryptoEngine>();
+        services.AddSingleton<Application.IndexOptions.GammaWatch>();
+        services.AddScoped<Application.IndexOptions.GammaQueryService>();
+        services.AddScoped<Crypto.CryptoQueryService>();
+        services.AddScoped<Crypto.CryptoScanner>();
         services.AddScoped<UniverseSeedService>();
         services.AddScoped<FnoUniverseSeedService>();
         services.AddScoped<MarketNewsService>();

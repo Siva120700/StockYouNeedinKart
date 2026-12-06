@@ -88,9 +88,10 @@ public class SmcRulesTests
     [InlineData(SmcRules.OrderBlock, "buy", 100, 97.9, false)]
     [InlineData(SmcRules.OrderBlock, "sell", 100, 102, true)]
     [InlineData(SmcRules.OrderBlock, "sell", 100, 102.1, false)]
-    [InlineData(FlowRules.FreshCross, "buy", 100, 95, true)]
+    [InlineData(FlowRules.FreshCross, "buy", 100, 95, false)]
+    [InlineData(FlowRules.FreshCross, "buy", 100, 98, true)]
     [InlineData(FlowRules.FreshCross, "buy", 100, 101, false)]
-    public void Two_percent_limit_skips_smc_trades_only(string strategy, string side, double entry, double stop, bool want) =>
+    public void Two_percent_limit_applies_to_every_strategy(string strategy, string side, double entry, double stop, bool want) =>
         Assert.Equal(want, FlowRules.StopAllowed(strategy, side, (decimal)entry, (decimal)stop));
 
     [Fact]

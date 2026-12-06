@@ -99,9 +99,12 @@ public static class FlowRules
             scores.Count < 4 ? [] : scores.Take(2).Select(x => x.Sector).ToHashSet(),
             scores.Count < 4 ? [] : scores.TakeLast(2).Select(x => x.Sector).ToHashSet());
 
-    /// <summary>SMC trades wider than the 2% limit are skipped, never tightened. The fresh cross keeps its own stop.</summary>
+    /// <summary>
+    /// Every strategy: a trade whose stop is more than 2% from the entry is skipped, never tightened (the user's rule;
+    /// the fresh cross was exempt until 4 Dec 2026). The 15-minute cross is tighter still, at 1%.
+    /// </summary>
     public static bool StopAllowed(string strategy, string side, decimal entry, decimal stop) =>
-        TradeRules.Allows(side, entry, stop, strategy == FreshCross ? 100m : TradeRules.MaxStopPct);
+        TradeRules.Allows(side, entry, stop, TradeRules.MaxStopPct);
 
     /// <summary>Top 2 sectors to buy, bottom 2 to sell; only stocks that did not cross on <paramref name="date"/>.</summary>
     public static List<FlowSetup> Setups(PaperUniverse u, DateOnly date, IReadOnlyDictionary<Guid, string> sectorOf)

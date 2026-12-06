@@ -13,6 +13,44 @@ public sealed class Query
         CancellationToken ct)
         => await flow.WalletViewsAsync(ct);
 
+    /// <summary>Expiry-day gamma-watch for one index (NIFTY, BANKNIFTY, SENSEX): latest score and alerts with outcomes.</summary>
+    public async Task<Application.IndexOptions.GammaView> GammaWatch(
+        string index,
+        [Service] Application.IndexOptions.GammaQueryService gamma,
+        CancellationToken ct)
+    {
+        try { return await gamma.ViewAsync(index, ct); }
+        catch (ArgumentException ex) { throw new GraphQLException(ex.Message); }
+    }
+
+    /// <summary>Crypto paper wallets (Rs 1,00,000 at 2x and at 5x) for one strategy, with its signal log.</summary>
+    public async Task<Application.Crypto.CryptoStrategyView> CryptoWallets(
+        string strategy,
+        [Service] Application.Crypto.CryptoQueryService crypto,
+        CancellationToken ct)
+        => await crypto.ViewAsync(strategy, ct);
+
+    /// <summary>Read-only crypto scan: today's setups for one strategy against the live price.</summary>
+    public async Task<Application.Crypto.CryptoScan> CryptoScan(
+        string strategy,
+        [Service] Application.Crypto.CryptoScanner scanner,
+        CancellationToken ct)
+    {
+        try { return await scanner.ScanAsync(strategy, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { throw new GraphQLException(ex.Message); }
+    }
+
+    /// <summary>Binance futures candles: "5m", "15m", "1h" or "1d".</summary>
+    public async Task<IReadOnlyList<Application.OrderFlow.ChartBar>> CryptoChart(
+        string symbol,
+        string interval,
+        [Service] Application.Crypto.ICryptoMarket market,
+        CancellationToken ct)
+    {
+        try { return await Application.Crypto.CryptoQueryService.ChartAsync(market, symbol, interval, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { throw new GraphQLException(ex.Message); }
+    }
+
     /// <summary>Candles for the chart window: interval "5m" (recorded today), "1h" or "1d".</summary>
     public async Task<IReadOnlyList<Application.OrderFlow.ChartBar>> StockChart(
         string symbol,

@@ -15,6 +15,8 @@ import {
   ChartPieSlice,
   CaretDown,
   CaretRight,
+  ArrowsClockwise,
+  CurrencyBtc,
   Flask,
   Drop,
   Lightning,
@@ -30,6 +32,7 @@ import {
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { DEFAULT_ICON_SIZE } from "../../constants";
+import { SHARE } from "../../share";
 
 const navItems = [
   { to: "/ltp", label: "Live LTP", icon: Pulse },
@@ -60,6 +63,16 @@ const claudeTest = [
   { to: "/claude-test/fresh-cross", label: "Fresh 2-day Cross", icon: TrendUp },
   { to: "/claude-test/smc", label: "SMC (2% stop)", icon: ChartLine },
   { to: "/claude-test/hourly-cross", label: "Cross (15-min close)", icon: Pulse },
+  { to: "/claude-test/gamma-watch", label: "Gamma watch", icon: Lightning },
+];
+
+/** Crypto paper wallets (Binance perpetuals), each strategy at 2x and 5x. */
+const cryptoTest = [
+  { to: "/crypto/fresh-cross", label: "Fresh 2-day Cross", icon: TrendUp },
+  { to: "/crypto/smc", label: "SMC", icon: ChartLine },
+  { to: "/crypto/cross-15m", label: "1-hour Levels, 15-min Cross", icon: Pulse },
+  { to: "/crypto/fresh-retest", label: "Fresh Cross + Retest", icon: ArrowsClockwise },
+  { to: "/crypto/cross-15m-retest", label: "1-hour Levels, 15-min Retest", icon: ArrowsClockwise },
 ];
 
 type LeftPanelProps = {
@@ -76,6 +89,8 @@ export default function LeftPanel({
 }: LeftPanelProps) {
   const inTest = useLocation().pathname.startsWith("/claude-test");
   const [open, setOpen] = useState(true);
+  const inCrypto = useLocation().pathname.startsWith("/crypto");
+  const [cryptoOpen, setCryptoOpen] = useState(true);
   const link = (item: { to: string; label: string; icon: typeof Pulse }, indent = false) => {
     const Icon = item.icon;
     return (
@@ -124,7 +139,17 @@ export default function LeftPanel({
         <Collapse in={open} timeout="auto" unmountOnExit>
           {claudeTest.map((item) => link(item, true))}
         </Collapse>
-        {navItems.map((item) => {
+        <ListItemButton onClick={() => setCryptoOpen(!cryptoOpen)} sx={{ borderRadius: 1, mb: 0.5, bgcolor: inCrypto && !cryptoOpen ? "action.selected" : undefined }}>
+          <ListItemIcon sx={{ minWidth: 36 }}>
+            <CurrencyBtc size={DEFAULT_ICON_SIZE} />
+          </ListItemIcon>
+          <ListItemText primary="Crypto" />
+          {cryptoOpen ? <CaretDown size={16} /> : <CaretRight size={16} />}
+        </ListItemButton>
+        <Collapse in={cryptoOpen} timeout="auto" unmountOnExit>
+          {cryptoTest.map((item) => link(item, true))}
+        </Collapse>
+        {!SHARE && navItems.map((item) => {
           const Icon = item.icon;
           return (
             <ListItemButton
@@ -150,8 +175,14 @@ export default function LeftPanel({
       </List>
       <Box px={2} py={1.5}>
         <Typography variant="caption" color="text.secondary">
-          Market data via Angel · thin UI
+          {SHARE ? "Paper trading only · not investment advice" : "Market data via Angel · thin UI"}
         </Typography>
+        {SHARE && (
+          <Typography variant="caption" component="a" href="#" display="block" color="text.secondary"
+            onClick={(e: React.MouseEvent) => { e.preventDefault(); fetch("/share/logout").then(() => location.reload()); }}>
+            Sign out
+          </Typography>
+        )}
       </Box>
     </Stack>
   );

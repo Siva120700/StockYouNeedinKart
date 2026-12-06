@@ -7,14 +7,13 @@ namespace StockYouNeed.Application.Tests;
 public class StrategyWalletTests
 {
     [Fact]
-    public void Lots_respect_risk_and_margin()
+    public void One_lot_when_margin_fits_with_no_risk_cap()
     {
-        // Rs 1,000 lot of 100 shares: 1% stop risks Rs 1,000 a lot; 2% of 3 lakh allows 6 lots; margin 18,000 a lot fits 16.
-        Assert.Equal(6, WalletRules.Lots(300_000, 0, 1000, 990, 100));
-        // Margin bound: 3 lakh equity with 2.9 lakh used leaves room for none.
-        Assert.Equal(0, WalletRules.Lots(300_000, 290_000, 1000, 990, 100));
-        // A lot whose stop alone exceeds 2% of equity does not fit.
-        Assert.Equal(0, WalletRules.Lots(300_000, 0, 1000, 900, 100));
+        Assert.Equal(1, WalletRules.Lots(300_000, 0, 1000, 990, 100));
+        // A wide stop no longer blocks the trade (INDIGO 4 Dec: 2.4% stop, Rs 20,175 risk a lot, margin 1.52 lakh).
+        Assert.Equal(1, WalletRules.Lots(300_000, 0, 5633.5m, 5499, 150));
+        // Margin bound: 3 lakh equity with 2 lakh used leaves no room for a 1.52 lakh lot.
+        Assert.Equal(0, WalletRules.Lots(300_000, 200_000, 5633.5m, 5499, 150));
         Assert.Equal(0, WalletRules.Lots(300_000, 0, 1000, 1000, 100));
     }
 

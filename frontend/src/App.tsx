@@ -19,16 +19,36 @@ import SpikeScanPage from "./pages/SpikeScanPage";
 import LtpPage from "./pages/LtpPage";
 import PaperTradingPage from "./pages/PaperTradingPage";
 import StrategyWalletsPage from "./pages/StrategyWalletsPage";
+import CryptoWalletsPage from "./pages/CryptoWalletsPage";
+import GammaWatchPage from "./pages/GammaWatchPage";
 import PositionsPage from "./pages/PositionsPage";
 import SignalsPage from "./pages/SignalsPage";
+import { SHARE, ShareGate } from "./share";
+
+const sharedRoutes = (
+  <Routes>
+    <Route path="/claude-test/fresh-cross" element={<StrategyWalletsPage key="fresh_cross" only="fresh_cross" />} />
+    <Route path="/claude-test/smc" element={<StrategyWalletsPage key="smc" only="smc" />} />
+    <Route path="/claude-test/hourly-cross" element={<StrategyWalletsPage key="hourly_cross" only="hourly_cross" />} />
+    <Route path="/claude-test/gamma-watch" element={<GammaWatchPage />} />
+    <Route path="/crypto/fresh-cross" element={<CryptoWalletsPage key="cf" strategy="crypto_fresh_cross" />} />
+    <Route path="/crypto/smc" element={<CryptoWalletsPage key="cs" strategy="crypto_smc" />} />
+    <Route path="/crypto/cross-15m" element={<CryptoWalletsPage key="c15" strategy="crypto_cross_15m" />} />
+    <Route path="/crypto/fresh-retest" element={<CryptoWalletsPage key="cfr" strategy="crypto_fresh_retest" />} />
+    <Route path="/crypto/cross-15m-retest" element={<CryptoWalletsPage key="c15r" strategy="crypto_cross_15m_retest" />} />
+    <Route path="*" element={<Navigate to="/claude-test/fresh-cross" replace />} />
+  </Routes>
+);
 
 
 export default function App() {
   return (
     <AppThemeProvider>
+      <ShareGate>
       <BrowserRouter>
         <ZenPrimaryLayoutProvider>
           <ZenPrimaryLayout>
+            {SHARE ? sharedRoutes : (
             <Routes>
               <Route path="/" element={<Navigate to="/ltp" replace />} />
               <Route path="/ltp" element={<LtpPage />} />
@@ -54,12 +74,20 @@ export default function App() {
               <Route path="/wallets" element={<StrategyWalletsPage />} />
               <Route path="/claude-test/fresh-cross" element={<StrategyWalletsPage key="fresh_cross" only="fresh_cross" />} />
               <Route path="/claude-test/smc" element={<StrategyWalletsPage key="smc" only="smc" />} />
+              <Route path="/crypto/fresh-cross" element={<CryptoWalletsPage key="cf" strategy="crypto_fresh_cross" />} />
+              <Route path="/crypto/smc" element={<CryptoWalletsPage key="cs" strategy="crypto_smc" />} />
+              <Route path="/crypto/fresh-retest" element={<CryptoWalletsPage key="cfr" strategy="crypto_fresh_retest" />} />
+              <Route path="/crypto/cross-15m-retest" element={<CryptoWalletsPage key="c15r" strategy="crypto_cross_15m_retest" />} />
+              <Route path="/crypto/cross-15m" element={<CryptoWalletsPage key="c15" strategy="crypto_cross_15m" />} />
               <Route path="/claude-test/hourly-cross" element={<StrategyWalletsPage key="hourly_cross" only="hourly_cross" />} />
+              <Route path="/claude-test/gamma-watch" element={<GammaWatchPage />} />
               <Route path="/positions" element={<PositionsPage />} />
             </Routes>
+            )}
           </ZenPrimaryLayout>
         </ZenPrimaryLayoutProvider>
       </BrowserRouter>
+      </ShareGate>
     </AppThemeProvider>
   );
 }

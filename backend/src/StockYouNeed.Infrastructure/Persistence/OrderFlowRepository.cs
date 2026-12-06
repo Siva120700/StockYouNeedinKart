@@ -170,7 +170,11 @@ public sealed class OrderFlowRepository : IOrderFlowRepository
         await conn.ExecuteAsync(new CommandDefinition("""
             UPDATE order_flow_candidates SET stop = @Stop, exit_time = CAST(@ExitTime AS timestamptz), exit = @Exit,
               exit_reason = @ExitReason, net_pct = @NetPct, in_wallet = @InWallet, lots = @Lots, margin = @Margin,
-              last_price = @LastPrice, pnl = @Pnl WHERE id = @Id
+              last_price = @LastPrice, pnl = @Pnl,
+              -- Checks are only ever filled in, never cleared: trades reloaded after a restart carry no checks in memory.
+              oi_ok = COALESCE(@Oi, oi_ok), aggression_ok = COALESCE(@Aggression, aggression_ok),
+              volume_ok = COALESCE(@Volume, volume_ok), sector_ok = COALESCE(@SectorOk, sector_ok),
+              passed = COALESCE(@Passed, passed) WHERE id = @Id
             """, Args(c), cancellationToken: ct));
     }
 
@@ -222,7 +226,8 @@ public sealed class OrderFlowRepository : IOrderFlowRepository
     private sealed record PosRow(string Strategy, string Symbol, string Side, string Sector, DateTime EntryTime, decimal Entry,
         decimal Stop, decimal Target, int? Lots, int LotSize, decimal? Margin, decimal? LastPrice, decimal? Pnl,
         DateTime? ExitTime, decimal? Exit, string? ExitReason, bool? Passed, bool InWallet, string TradeDate,
-        bool? OiOk, bool? AggressionOk, bool? VolumeOk, bool? SectorOk, decimal? NetPct, int RulesVersion);
+        bool? OiOk, bool? AggressionOk, bool? VolumeOk, bool? SectorOk, decimal? NetPct, int RulesVersion,
+        decimal Basis, decimal? Spot);
 
     public async Task<IReadOnlyList<StrategyWalletView>> WalletViewsAsync(CancellationToken ct = default)
     {
@@ -238,8 +243,10 @@ public sealed class OrderFlowRepository : IOrderFlowRepository
               last_price AS LastPrice, pnl AS Pnl, exit_time AS ExitTime, exit AS Exit, exit_reason AS ExitReason,
               passed AS Passed, in_wallet AS InWallet, trade_date::text AS TradeDate, oi_ok AS OiOk,
               aggression_ok AS AggressionOk, volume_ok AS VolumeOk, sector_ok AS SectorOk, net_pct AS NetPct,
-              rules_version AS RulesVersion
-            FROM order_flow_candidates ORDER BY entry_time DESC
+              rules_version AS RulesVersion, basis AS Basis,
+              CASE WHEN exit_time IS NULL THEN (SELECT s.spot FROM order_flow_snapshots s WHERE s.instrument_id = c.instrument_id
+                AND s.spot IS NOT NULL ORDER BY s.snap_time DESC LIMIT 1) END AS Spot
+            FROM order_flow_candidates c ORDER BY entry_time DESC
             """, cancellationToken: ct))).ToList();
         var today = days.Count > 0 ? days[^1].D : "";
         WalletPosition Pos(PosRow r) => new(r.Strategy, r.Symbol, r.Side, r.Sector,
@@ -247,7 +254,7 @@ public sealed class OrderFlowRepository : IOrderFlowRepository
             r.Lots ?? 0, r.LotSize, r.Margin ?? 0, r.LastPrice, r.ExitTime is null ? r.Pnl : null,
             r.ExitTime is DateTime x ? new DateTimeOffset(DateTime.SpecifyKind(x.ToUniversalTime(), DateTimeKind.Utc)) : null,
             r.Exit, r.ExitReason, r.ExitTime is null ? null : r.Pnl, r.Passed, r.OiOk, r.AggressionOk, r.VolumeOk, r.SectorOk,
-            r.NetPct, r.RulesVersion);
+            r.NetPct, r.RulesVersion, r.Basis, r.Spot);
         var result = new List<StrategyWalletView>();
         foreach (var f in WalletRules.Families)
         {
@@ -269,6 +276,37 @@ public sealed class OrderFlowRepository : IOrderFlowRepository
                 mine.Where(r => r.TradeDate == today).Select(Pos).ToList()));
         }
         return result;
+    }
+
+    public async Task<IReadOnlyDictionary<Guid, List<FlowSample>>> TodaySamplesAsync(DateTimeOffset now, CancellationToken ct = default)
+    {
+        using var conn = _db.CreateConnection();
+        var ist = now.ToOffset(TimeSpan.FromHours(5.5));
+        var open = new DateTimeOffset(ist.Year, ist.Month, ist.Day, 9, 0, 0, TimeSpan.FromHours(5.5));
+        var rows = await conn.QueryAsync<SampleRow>(new CommandDefinition("""
+            SELECT s.instrument_id AS Id, s.snap_time AS T, s.ltp AS Ltp, s.volume AS Volume, s.oi AS Oi, s.bid AS Bid,
+                   s.ask AS Ask, s.spot AS Spot
+            FROM order_flow_snapshots s
+            WHERE s.snap_time >= @open AND s.snap_time <= @now
+              AND s.symbol_token = (SELECT g.symbol_token FROM order_flow_snapshots g
+                                    WHERE g.instrument_id = s.instrument_id AND g.snap_time >= @open
+                                    ORDER BY g.snap_time DESC LIMIT 1)
+            ORDER BY s.instrument_id, s.snap_time
+            """, new { open = open.UtcDateTime, now = now.UtcDateTime }, cancellationToken: ct));
+        return rows.GroupBy(r => r.Id).ToDictionary(g => g.Key, g => g.Select(r => new FlowSample(
+            new DateTimeOffset(DateTime.SpecifyKind(r.T.ToUniversalTime(), DateTimeKind.Utc)), r.Ltp, r.Volume, r.Oi, r.Bid, r.Ask, r.Spot)).ToList());
+    }
+
+    private sealed class SampleRow
+    {
+        public Guid Id { get; set; }
+        public DateTime T { get; set; }
+        public decimal Ltp { get; set; }
+        public long Volume { get; set; }
+        public long Oi { get; set; }
+        public decimal? Bid { get; set; }
+        public decimal? Ask { get; set; }
+        public decimal? Spot { get; set; }
     }
 
     public async Task<IReadOnlyDictionary<Guid, List<decimal>>> TodayHourClosesAsync(DateTimeOffset now, CancellationToken ct = default)
@@ -321,8 +359,36 @@ public sealed class OrderFlowRepository : IOrderFlowRepository
             _ => throw new ArgumentException($"Unknown interval '{interval}'.")
         };
         using var conn = _db.CreateConnection();
-        var rows = await conn.QueryAsync<(DateTime T, decimal O, decimal H, decimal L, decimal C, long V)>(
-            new CommandDefinition(sql, new { symbol }, cancellationToken: ct));
+        var rows = (await conn.QueryAsync<(DateTime T, decimal O, decimal H, decimal L, decimal C, long V)>(
+            new CommandDefinition(sql, new { symbol }, cancellationToken: ct))).ToList();
+        if (interval is "1h" or "1d")
+        {
+            // Stored hourly and daily bars are synced once a day, so today's are missing or stale. Rebuild today's from
+            // the recorder's one-minute cash readings (hours start at 09:15 like Angel's; the day bar at midnight UTC).
+            var live = (await conn.QueryAsync<(DateTime T, decimal O, decimal H, decimal L, decimal C, long V)>(new CommandDefinition("""
+                WITH s AS (
+                  SELECT f.snap_time, f.spot, f.volume FROM order_flow_snapshots f
+                  JOIN instruments i ON i.id = f.instrument_id
+                  WHERE i.symbol = @symbol AND f.spot IS NOT NULL
+                    AND f.snap_time >= date_trunc('day', now() AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'Asia/Kolkata'
+                    AND f.symbol_token = (SELECT symbol_token FROM order_flow_snapshots g WHERE g.instrument_id = f.instrument_id
+                                          ORDER BY snap_time DESC LIMIT 1)),
+                d AS (SELECT date_trunc('day', now() AT TIME ZONE 'Asia/Kolkata') AS day)
+                SELECT CASE WHEN @daily THEN (SELECT day FROM d) AT TIME ZONE 'UTC'
+                       ELSE ((SELECT day FROM d) + interval '9 hours 15 minutes') AT TIME ZONE 'Asia/Kolkata'
+                            + floor(extract(epoch FROM snap_time - (((SELECT day FROM d) + interval '9 hours 15 minutes') AT TIME ZONE 'Asia/Kolkata')) / 3600) * interval '1 hour'
+                       END AS t,
+                  (array_agg(spot ORDER BY snap_time))[1] AS open, max(spot) AS high, min(spot) AS low,
+                  (array_agg(spot ORDER BY snap_time DESC))[1] AS close,
+                  greatest(max(volume) - min(volume), 0) AS volume
+                FROM s GROUP BY 1 ORDER BY 1
+                """, new { symbol, daily = interval == "1d" }, cancellationToken: ct))).ToList();
+            if (live.Count > 0)
+            {
+                var from = live[0].T.ToUniversalTime();
+                rows = rows.Where(r => r.T.ToUniversalTime() < from).Concat(live).ToList();
+            }
+        }
         return rows.Select(r => new ChartBar(
             new DateTimeOffset(DateTime.SpecifyKind(r.T.ToUniversalTime(), DateTimeKind.Utc)).ToUnixTimeSeconds() + 19_800,
             r.O, r.H, r.L, r.C, r.V)).ToList();
